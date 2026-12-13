@@ -1,0 +1,105 @@
+filtro,led,archivo_H,archivo_V,senal_H,senal_V,diferencia_V_menos_H,pct_255_H,pct_255_V,avisos
+1,1,fotos/filtro01_polH_pos1.png,fotos/filtro01_polV_pos1.png,42.81465,43.57623,0.76158,0.1476,0.19396,
+1,2,fotos/filtro01_polH_pos2.png,fotos/filtro01_polV_pos2.png,57.02332,60.89581,3.87249,0.98677,1.13484,H saturación · V saturación
+1,3,fotos/filtro01_polH_pos3.png,fotos/filtro01_polV_pos3.png,128.3808,130.09836,1.71756,8.59667,8.96427,H saturación · V saturación
+1,4,fotos/filtro01_polH_pos4.png,fotos/filtro01_polV_pos4.png,159.5852,156.47199,-3.11321,11.42974,11.07297,H saturación · V saturación
+1,5,fotos/filtro01_polH_pos5.png,fotos/filtro01_polV_pos5.png,150.56119,145.86752,-4.69367,10.09542,8.96943,H saturación · V saturación
+1,6,fotos/filtro01_polH_pos6.png,fotos/filtro01_polV_pos6.png,73.86638,74.10064,0.23426,0.0,0.0,
+1,7,fotos/filtro01_polH_pos7.png,fotos/filtro01_polV_pos7.png,36.40195,36.89759,0.49564,0.0,0.0,
+1,8,fotos/filtro01_polH_pos8.png,fotos/filtro01_polV_pos8.png,27.73659,29.43934,1.70275,0.0,0.0,
+2,1,fotos/filtro02_polH_pos1.png,fotos/filtro02_polV_pos1.png,40.17073,44.04712,3.87639,0.26286,0.4538,
+2,2,fotos/filtro02_polH_pos2.png,fotos/filtro02_polV_pos2.png,58.33605,62.63021,4.29416,0.53307,1.05714,V saturación
+2,3,fotos/filtro02_polH_pos3.png,fotos/filtro02_polV_pos3.png,120.80614,126.41283,5.60669,7.72641,8.25271,H saturación · V saturación
+2,4,fotos/filtro02_polH_pos4.png,fotos/filtro02_polV_pos4.png,153.6101,154.2543,0.6442,10.38161,10.12781,H saturación · V saturación
+2,5,fotos/filtro02_polH_pos5.png,fotos/filtro02_polV_pos5.png,143.85224,141.99178,-1.86046,8.91646,8.07365,H saturación · V saturación
+2,6,fotos/filtro02_polH_pos6.png,fotos/filtro02_polV_pos6.png,72.68136,70.52316,-2.1582,0.0,0.0,
+2,7,fotos/filtro02_polH_pos7.png,fotos/filtro02_polV_pos7.png,35.1712,34.59457,-0.57663,0.0,0.0,
+2,8,fotos/filtro02_polH_pos8.png,fotos/filtro02_polV_pos8.png,27.2232,28.35046,1.12726,0.0,0.0,
+3,1,fotos/filtro03_polH_pos1.png,fotos/filtro03_polV_pos1.png,25.61985,28.53504,2.91519,0.0,0.0,
+3,2,fotos/filtro03_polH_pos2.png,fotos/filtro03_polV_pos2.png,41.32418,45.91233,4.58815,0.12854,0.06594,
+3,3,fotos/filtro03_polH_pos3.png,fotos/filtro03_polV_pos3.png,115.46155,119.99393,4.53238,7.15854,7.75536,H saturación · V saturación
+3,4,fotos/filtro03_polH_pos4.png,fotos/filtro03_polV_pos4.png,149.81272,149.69545,-0.11727,10.64182,10.93021,H saturación · V saturación
+3,5,fotos/filtro03_polH_pos5.png,fotos/filtro03_polV_pos5.png,148.43854,147.78706,-0.65148,10.08354,9.14104,H saturación · V saturación
+3,6,fotos/filtro03_polH_pos6.png,fotos/filtro03_polV_pos6.png,81.3627,81.06913,-0.29357,0.0,0.0,
+3,7,fotos/filtro03_polH_pos7.png,fotos/filtro03_polV_pos7.png,43.60704,43.92476,0.31772,0.0,0.0,
+3,8,fotos/filtro03_polH_pos8.png,fotos/filtro03_polV_pos8.png,42.57467,45.24491,2.67024,0.0,0.0,
+4,1,fotos/filtro04_polH_pos1.png,fotos/filtro04_polV_pos1.png,37.1555,39.41489,2.25939,0.0,0.0,
+4,2,fotos/filtro04_polH_pos2.png,fotos/filtro04_polV_pos2.png,57.52551,60.77152,3.24601,0.88354,1.36042,H saturación · V saturación
+4,3,fotos/filtro04_polH_pos3.png,fotos/filtro04_polV_pos3.png,115.19812,120.39242,5.1943,7.40198,8.09302,H saturación · V saturación
+4,4,fotos/filtro04_polH_pos4.png,fotos/filtro04_polV_pos4.png,147.21946,147.54289,0.32343,9.93344,9.00198,H saturación · V saturación
+4,5,fotos/filtro04_polH_pos5.png,fotos/filtro04_polV_pos5.png,131.1461,130.6829,-0.4632,7.86833,6.3925,H saturación · V saturación
+4,6,fotos/filtro04_polH_pos6.png,fotos/filtro04_polV_pos6.png,62.32249,62.4296,0.10711,0.0,0.0,
+4,7,fotos/filtro04_polH_pos7.png,fotos/filtro04_polV_pos7.png,30.82525,31.28398,0.45873,0.0,0.0,
+4,8,fotos/filtro04_polH_pos8.png,fotos/filtro04_polV_pos8.png,25.83939,28.06027,2.22088,0.0,0.0,
+5,1,fotos/filtro05_polH_pos1.png,fotos/filtro05_polV_pos1.png,45.73009,54.26026,8.53017,0.0,0.03141,
+5,2,fotos/filtro05_polH_pos2.png,fotos/filtro05_polV_pos2.png,40.09678,43.50277,3.40599,0.0,0.0,
+5,3,fotos/filtro05_polH_pos3.png,fotos/filtro05_polV_pos3.png,85.19381,89.10885,3.91504,4.35927,4.35432,H saturación · V saturación
+5,4,fotos/filtro05_polH_pos4.png,fotos/filtro05_polV_pos4.png,101.24526,101.50716,0.2619,4.92953,3.86781,H saturación · V saturación
+5,5,fotos/filtro05_polH_pos5.png,fotos/filtro05_polV_pos5.png,81.55341,84.51121,2.9578,1.37339,0.98927,H saturación · V saturación
+5,6,fotos/filtro05_polH_pos6.png,fotos/filtro05_polV_pos6.png,31.78323,34.13858,2.35535,0.0,0.0,
+5,7,fotos/filtro05_polH_pos7.png,fotos/filtro05_polV_pos7.png,13.46838,16.20608,2.7377,0.0,0.0,
+5,8,fotos/filtro05_polH_pos8.png,fotos/filtro05_polV_pos8.png,13.01486,17.93368,4.91882,0.0,0.0,
+6,1,fotos/filtro06_polH_pos1.png,fotos/filtro06_polV_pos1.png,30.48469,33.8752,3.39051,0.0,0.0,
+6,2,fotos/filtro06_polH_pos2.png,fotos/filtro06_polV_pos2.png,23.29413,23.93668,0.64255,0.0,0.0,
+6,3,fotos/filtro06_polH_pos3.png,fotos/filtro06_polV_pos3.png,53.41286,54.66598,1.25312,0.0,0.0,
+6,4,fotos/filtro06_polH_pos4.png,fotos/filtro06_polV_pos4.png,66.24748,65.48415,-0.76333,0.0,0.0,
+6,5,fotos/filtro06_polH_pos5.png,fotos/filtro06_polV_pos5.png,50.25345,50.9885,0.73505,0.0,0.0,
+6,6,fotos/filtro06_polH_pos6.png,fotos/filtro06_polV_pos6.png,18.24496,18.03265,-0.21231,0.0,0.0,
+6,7,fotos/filtro06_polH_pos7.png,fotos/filtro06_polV_pos7.png,7.56057,7.62679,0.06622,0.0,0.0,
+6,8,fotos/filtro06_polH_pos8.png,fotos/filtro06_polV_pos8.png,8.25776,8.82398,0.56622,0.0,0.0,
+7,1,fotos/filtro07_polH_pos1.png,fotos/filtro07_polV_pos1.png,16.97171,20.33588,3.36417,0.0,0.0,
+7,2,fotos/filtro07_polH_pos2.png,fotos/filtro07_polV_pos2.png,13.88687,14.96148,1.07461,0.0,0.0,
+7,3,fotos/filtro07_polH_pos3.png,fotos/filtro07_polV_pos3.png,39.13009,39.66593,0.53584,0.0,0.0,
+7,4,fotos/filtro07_polH_pos4.png,fotos/filtro07_polV_pos4.png,52.66794,52.96895,0.30101,0.0,0.0,
+7,5,fotos/filtro07_polH_pos5.png,fotos/filtro07_polV_pos5.png,46.16562,47.01454,0.84892,0.0,0.0,
+7,6,fotos/filtro07_polH_pos6.png,fotos/filtro07_polV_pos6.png,19.28933,19.51133,0.222,0.0,0.0,
+7,7,fotos/filtro07_polH_pos7.png,fotos/filtro07_polV_pos7.png,10.54801,11.39536,0.84735,0.0,0.0,
+7,8,fotos/filtro07_polH_pos8.png,fotos/filtro07_polV_pos8.png,12.278,13.90748,1.62948,0.0,0.0,
+8,1,fotos/filtro08_polH_pos1.png,fotos/filtro08_polV_pos1.png,20.47726,21.6566,1.17934,0.0,0.0,
+8,2,fotos/filtro08_polH_pos2.png,fotos/filtro08_polV_pos2.png,14.61498,15.54438,0.9294,0.0,0.0,
+8,3,fotos/filtro08_polH_pos3.png,fotos/filtro08_polV_pos3.png,37.23637,38.81501,1.57864,0.0,0.0,
+8,4,fotos/filtro08_polH_pos4.png,fotos/filtro08_polV_pos4.png,48.54041,48.3144,-0.22601,0.0,0.0,
+8,5,fotos/filtro08_polH_pos5.png,fotos/filtro08_polV_pos5.png,39.19041,39.64611,0.4557,0.0,0.0,
+8,6,fotos/filtro08_polH_pos6.png,fotos/filtro08_polV_pos6.png,13.87132,14.36304,0.49172,0.0,0.0,
+8,7,fotos/filtro08_polH_pos7.png,fotos/filtro08_polV_pos7.png,5.6719,6.7024,1.0305,0.0,0.0,
+8,8,fotos/filtro08_polH_pos8.png,fotos/filtro08_polV_pos8.png,7.48309,8.5109,1.02781,0.0,0.0,
+9,1,fotos/filtro09_polH_pos1.png,fotos/filtro09_polV_pos1.png,70.87385,72.1267,1.25285,3.05646,2.98964,H saturación · V saturación
+9,2,fotos/filtro09_polH_pos2.png,fotos/filtro09_polV_pos2.png,42.59096,42.02361,-0.56735,0.0,0.0,
+9,3,fotos/filtro09_polH_pos3.png,fotos/filtro09_polV_pos3.png,77.29736,78.82276,1.5254,2.05083,1.55891,H saturación · V saturación
+9,4,fotos/filtro09_polH_pos4.png,fotos/filtro09_polV_pos4.png,82.67685,84.23834,1.56149,4.88932,3.24052,H saturación · V saturación
+9,5,fotos/filtro09_polH_pos5.png,fotos/filtro09_polV_pos5.png,56.76474,61.77019,5.00545,0.93078,1.41229,H saturación · V saturación
+9,6,fotos/filtro09_polH_pos6.png,fotos/filtro09_polV_pos6.png,22.202,23.85429,1.65229,0.0,0.0,
+9,7,fotos/filtro09_polH_pos7.png,fotos/filtro09_polV_pos7.png,10.25202,12.268,2.01598,0.0,0.0,
+9,8,fotos/filtro09_polH_pos8.png,fotos/filtro09_polV_pos8.png,11.10941,11.97225,0.86284,0.0,0.0,
+10,1,fotos/filtro10_polH_pos1.png,fotos/filtro10_polV_pos1.png,63.54136,66.69003,3.14867,1.57776,2.15182,H saturación · V saturación
+10,2,fotos/filtro10_polH_pos2.png,fotos/filtro10_polV_pos2.png,39.7626,40.42616,0.66356,0.0,0.0,
+10,3,fotos/filtro10_polH_pos3.png,fotos/filtro10_polV_pos3.png,81.1339,81.97057,0.83667,0.64641,0.26813,
+10,4,fotos/filtro10_polH_pos4.png,fotos/filtro10_polV_pos4.png,92.68756,91.22523,-1.46233,1.9738,0.33573,H saturación
+10,5,fotos/filtro10_polH_pos5.png,fotos/filtro10_polV_pos5.png,65.13631,67.25499,2.11868,0.02328,0.00698,
+10,6,fotos/filtro10_polH_pos6.png,fotos/filtro10_polV_pos6.png,28.2007,28.54008,0.33938,0.0,0.0,
+10,7,fotos/filtro10_polH_pos7.png,fotos/filtro10_polV_pos7.png,15.54826,17.03987,1.49161,0.0,0.0,
+10,8,fotos/filtro10_polH_pos8.png,fotos/filtro10_polV_pos8.png,17.48046,19.21527,1.73481,0.0,0.0,
+11,1,fotos/filtro11_polH_pos1.png,fotos/filtro11_polV_pos1.png,69.6108,70.74681,1.13601,3.25016,3.86859,H saturación · V saturación
+11,2,fotos/filtro11_polH_pos2.png,fotos/filtro11_polV_pos2.png,45.81669,45.75568,-0.06101,0.0,0.0,
+11,3,fotos/filtro11_polH_pos3.png,fotos/filtro11_polV_pos3.png,84.58313,85.06795,0.48482,2.54781,2.19474,H saturación · V saturación
+11,4,fotos/filtro11_polH_pos4.png,fotos/filtro11_polV_pos4.png,92.40218,92.4958,0.09362,5.42083,3.88839,H saturación · V saturación
+11,5,fotos/filtro11_polH_pos5.png,fotos/filtro11_polV_pos5.png,64.55731,68.39144,3.83413,1.76766,2.01234,H saturación · V saturación
+11,6,fotos/filtro11_polH_pos6.png,fotos/filtro11_polV_pos6.png,26.83107,28.53521,1.70414,0.0,0.0,
+11,7,fotos/filtro11_polH_pos7.png,fotos/filtro11_polV_pos7.png,12.93313,14.84139,1.90826,0.0,0.0,
+11,8,fotos/filtro11_polH_pos8.png,fotos/filtro11_polV_pos8.png,12.7159,14.75283,2.03693,0.0,0.0,
+12,1,fotos/filtro12_polH_pos1.png,fotos/filtro12_polV_pos1.png,66.3783,69.38732,3.00902,2.535,3.2799,H saturación · V saturación
+12,2,fotos/filtro12_polH_pos2.png,fotos/filtro12_polV_pos2.png,43.57523,44.52529,0.95006,0.0,0.0,
+12,3,fotos/filtro12_polH_pos3.png,fotos/filtro12_polV_pos3.png,81.07304,85.3218,4.24876,1.27328,1.48943,H saturación · V saturación
+12,4,fotos/filtro12_polH_pos4.png,fotos/filtro12_polV_pos4.png,91.21109,92.78462,1.57353,3.7649,2.87099,H saturación · V saturación
+12,5,fotos/filtro12_polH_pos5.png,fotos/filtro12_polV_pos5.png,64.3048,67.76819,3.46339,0.56536,0.51703,H saturación · V saturación
+12,6,fotos/filtro12_polH_pos6.png,fotos/filtro12_polV_pos6.png,25.43228,27.09077,1.65849,0.0,0.0,
+12,7,fotos/filtro12_polH_pos7.png,fotos/filtro12_polV_pos7.png,12.94875,15.06501,2.11626,0.0,0.0,
+12,8,fotos/filtro12_polH_pos8.png,fotos/filtro12_polV_pos8.png,15.18703,17.16644,1.97941,0.0,0.0,
+13,1,fotos/filtro13_polH_pos1.png,fotos/filtro13_polV_pos1.png,58.48295,63.06233,4.57938,2.57625,2.595,H saturación · V saturación
+13,2,fotos/filtro13_polH_pos2.png,fotos/filtro13_polV_pos2.png,40.92669,43.3082,2.38151,0.0,0.0,
+13,3,fotos/filtro13_polH_pos3.png,fotos/filtro13_polV_pos3.png,77.11995,89.67883,12.55888,2.86266,4.97271,H saturación · V saturación
+13,4,fotos/filtro13_polH_pos4.png,fotos/filtro13_polV_pos4.png,91.07497,102.87963,11.80466,3.28458,4.64641,H saturación · V saturación
+13,5,fotos/filtro13_polH_pos5.png,fotos/filtro13_polV_pos5.png,70.69115,81.51192,10.82077,0.10807,1.28958,V saturación
+13,6,fotos/filtro13_polH_pos6.png,fotos/filtro13_polV_pos6.png,29.67151,32.07334,2.40183,0.0,0.0,
+13,7,fotos/filtro13_polH_pos7.png,fotos/filtro13_polV_pos7.png,16.92191,19.69327,2.77136,0.0,0.0,
+13,8,fotos/filtro13_polH_pos8.png,fotos/filtro13_polV_pos8.png,21.2757,25.51033,4.23463,0.0,0.0,

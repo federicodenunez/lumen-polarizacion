@@ -1,0 +1,93 @@
+{
+  "sensor": "GC2145",
+  "formato": "Bayer 8",
+  "registros": {
+    "ANCHO": 1600,
+    "MHZ": 20,
+    "LINEA_NS": 227625,
+    "EXP": 110,
+    "G": 85,
+    "PRE": 32,
+    "POST": 64,
+    "AEC": 0,
+    "AWB": 0,
+    "R": 64,
+    "V": 88,
+    "B": 160,
+    "FMT": 23,
+    "SUB": 17,
+    "SYNC": 3
+  },
+  "fecha_lectura": "2026-12-13T17:29:21.006858-03:00",
+  "datos": {
+    "N": 1920000,
+    "MIN": 0,
+    "MAX": 105,
+    "SAT": 0,
+    "SUMA": 28701594,
+    "P0": 6859266,
+    "P1": 6104451,
+    "P2": 6449561,
+    "P3": 9288316
+  },
+  "media": 14.9487,
+  "porcentaje_255": 0.0,
+  "exposicion_us_estimada": 25038.75,
+  "ancho": 1600,
+  "alto": 1200,
+  "fnv1a": "20D449E7",
+  "velocidad": 921600,
+  "us_solicitados": 25000,
+  "lineas_solicitadas": null,
+  "panel": {
+    "imagen": "bayer_20261213_172942_737767.png",
+    "datos": "bayer_20261213_172942_737767.json",
+    "modo": "fijo",
+    "inicio": "2026-12-13T17:29:19.628367-03:00",
+    "ancho": 1600,
+    "alto": 1200,
+    "leds": [
+      7
+    ],
+    "cambio": false,
+    "leds_inicio": [
+      7
+    ],
+    "leds_final": [
+      7
+    ],
+    "brillo": 14.9487,
+    "exposicion_us": 25038.75,
+    "confirmacion": "2026-12-13T17:29:21.006941-03:00",
+    "confirmacion_ms": 1378,
+    "total_ms": 23339
+  },
+  "control": {
+    "tipo": "dataset",
+    "grupo": "F12H",
+    "posicion": 7,
+    "pin": 8,
+    "color": "amarillo",
+    "medidas": {
+      "media": 14.94875,
+      "max": 105,
+      "p250_pct": 0.0,
+      "p255_pct": 0.0,
+      "senal": 12.94875,
+      "p995": 66.0,
+      "pico_bloque": 46.885,
+      "pico_xy": [
+        10,
+        450
+      ]
+    },
+    "sha256": "059d08df4faa65f687d677e42560e9640b9c8989698a98d44f9d5d5253e39157",
+    "filtro": 12,
+    "polaridad": "H",
+    "tanda": 24,
+    "muestra": 7,
+    "archivo": "fotos/filtro12_polH_pos7.png",
+    "referencia": "oscuro/filtro12_polH.png",
+    "lente_original": false
+  }
+}

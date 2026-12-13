@@ -1,0 +1,92 @@
+{
+  "sensor": "GC2145",
+  "formato": "Bayer 8",
+  "registros": {
+    "ANCHO": 1600,
+    "MHZ": 20,
+    "LINEA_NS": 227625,
+    "EXP": 110,
+    "G": 85,
+    "PRE": 32,
+    "POST": 64,
+    "AEC": 0,
+    "AWB": 0,
+    "R": 64,
+    "V": 88,
+    "B": 160,
+    "FMT": 23,
+    "SUB": 17,
+    "SYNC": 3
+  },
+  "fecha_lectura": "2026-12-13T17:42:17.408392-03:00",
+  "datos": {
+    "N": 1920000,
+    "MIN": 0,
+    "MAX": 139,
+    "SAT": 0,
+    "SUMA": 65420806,
+    "P0": 10861636,
+    "P1": 16113693,
+    "P2": 16324416,
+    "P3": 22121061
+  },
+  "media": 34.0733,
+  "porcentaje_255": 0.0,
+  "exposicion_us_estimada": 25038.75,
+  "ancho": 1600,
+  "alto": 1200,
+  "fnv1a": "907BD0BD",
+  "velocidad": 921600,
+  "panel": {
+    "imagen": "bayer_20261213_174239_139930.png",
+    "datos": "bayer_20261213_174239_139930.json",
+    "modo": "fijo",
+    "inicio": "2026-12-13T17:42:15.954178-03:00",
+    "leds": [
+      6
+    ],
+    "cambio": false,
+    "leds_inicio": [
+      6
+    ],
+    "leds_final": [
+      6
+    ],
+    "ancho": 1600,
+    "alto": 1200,
+    "brillo": 34.0733,
+    "via": "Arduino por panel y cámara USB directa",
+    "exposicion_us": 25038.75,
+    "total_ms": 23402,
+    "confirmacion": "2026-12-13T17:42:17.408462-03:00",
+    "confirmacion_ms": 1454
+  },
+  "control": {
+    "tipo": "dataset",
+    "grupo": "F13V",
+    "posicion": 6,
+    "pin": 7,
+    "color": "amarillo",
+    "medidas": {
+      "media": 34.07334,
+      "max": 139,
+      "p250_pct": 0.0,
+      "p255_pct": 0.0,
+      "senal": 32.07334,
+      "p995": 113.0,
+      "pico_bloque": 78.692,
+      "pico_xy": [
+        1590,
+        850
+      ]
+    },
+    "sha256": "7f6e580fd8d04a85e4a341379a3e08e8a13592e907a3d4710f3d71ab59ace6f4",
+    "filtro": 13,
+    "polaridad": "V",
+    "tanda": 26,
+    "muestra": 14,
+    "archivo": "fotos/filtro13_polV_pos6.png",
+    "referencia": "oscuro/filtro13_polV.png",
+    "lente_original": false
+  }
+}

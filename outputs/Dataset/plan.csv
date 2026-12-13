@@ -1,0 +1,41 @@
+tanda,filtro,polaridad,cambio,fotos,oscuro,avisos
+1,1,H,Colocar filtro 01 y lámina horizontal,8,1,2 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+2,1,V,Girar solo la lámina a vertical. Conservar el filtro 01,8,1,2 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+3,2,V,Cambiar solo el filtro al 02. Mantener V,8,1,2 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+4,2,H,Girar solo la lámina a horizontal. Conservar el filtro 02,8,1,3 Saturación · 4 Saturación · 5 Saturación
+5,3,H,Cambiar solo el filtro al 03. Mantener H,8,1,3 Saturación · 4 Saturación · 5 Saturación
+6,3,V,Girar solo la lámina a vertical. Conservar el filtro 03,8,1,3 Saturación · 4 Saturación · 5 Saturación
+7,4,V,Cambiar solo el filtro al 04. Mantener V,8,1,2 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+8,4,H,Girar solo la lámina a horizontal. Conservar el filtro 04,8,1,2 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+9,5,H,Cambiar solo el filtro al 05. Mantener H,8,1,3 Saturación · 4 Saturación · 5 Saturación
+10,5,V,Girar solo la lámina a vertical. Conservar el filtro 05,8,1,3 Saturación · 4 Saturación · 5 Saturación
+11,6,V,Cambiar solo el filtro al 06. Mantener V,8,1,
+12,6,H,Girar solo la lámina a horizontal. Conservar el filtro 06,8,1,
+13,7,H,Cambiar solo el filtro al 07. Mantener H,8,1,
+14,7,V,Girar solo la lámina a vertical. Conservar el filtro 07,8,1,
+15,8,V,Cambiar solo el filtro al 08. Mantener V,8,1,
+16,8,H,Girar solo la lámina a horizontal. Conservar el filtro 08,8,1,
+17,9,H,Cambiar solo el filtro al 09. Mantener H,8,1,1 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+18,9,V,Girar solo la lámina a vertical. Conservar el filtro 09,8,1,1 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+19,10,V,Cambiar solo el filtro al 10. Mantener V,8,1,1 Saturación
+20,10,H,Girar solo la lámina a horizontal. Conservar el filtro 10,8,1,1 Saturación · 4 Saturación
+21,11,H,Cambiar solo el filtro al 11. Mantener H,8,1,1 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+22,11,V,Girar solo la lámina a vertical. Conservar el filtro 11,8,1,1 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+23,12,V,Cambiar solo el filtro al 12. Mantener V,8,1,1 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+24,12,H,Girar solo la lámina a horizontal. Conservar el filtro 12,8,1,1 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+25,13,H,Cambiar solo el filtro al 13. Mantener H,8,1,1 Saturación · 3 Saturación · 4 Saturación
+26,13,V,Girar solo la lámina a vertical. Conservar el filtro 13,8,1,1 Saturación · 3 Saturación · 4 Saturación · 5 Saturación
+27,14,V,Cambiar solo el filtro al 14. Mantener V,0,0,
+28,14,H,Girar solo la lámina a horizontal. Conservar el filtro 14,0,0,
+29,15,H,Cambiar solo el filtro al 15. Mantener H,0,0,
+30,15,V,Girar solo la lámina a vertical. Conservar el filtro 15,0,0,
+31,16,V,Cambiar solo el filtro al 16. Mantener V,0,0,
+32,16,H,Girar solo la lámina a horizontal. Conservar el filtro 16,0,0,
+33,17,H,Cambiar solo el filtro al 17. Mantener H,0,0,
+34,17,V,Girar solo la lámina a vertical. Conservar el filtro 17,0,0,
+35,18,V,Cambiar solo el filtro al 18. Mantener V,0,0,
+36,18,H,Girar solo la lámina a horizontal. Conservar el filtro 18,0,0,
+37,19,H,Cambiar solo el filtro al 19. Mantener H,0,0,
+38,19,V,Girar solo la lámina a vertical. Conservar el filtro 19,0,0,
+39,20,V,Cambiar solo el filtro al 20. Mantener V,0,0,
+40,20,H,Girar solo la lámina a horizontal. Conservar el filtro 20,0,0,
