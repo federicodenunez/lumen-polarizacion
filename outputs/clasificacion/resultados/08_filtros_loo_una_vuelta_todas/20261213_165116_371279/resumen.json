@@ -1,0 +1,30 @@
+{
+  "modelo": "TabPFN v3.5",
+  "filtros": [
+    "filtro_01",
+    "filtro_02",
+    "filtro_03",
+    "filtro_04",
+    "filtro_05",
+    "filtro_06",
+    "filtro_07",
+    "filtro_08"
+  ],
+  "semilla": 0,
+  "estimadores": 8,
+  "variables": 160,
+  "tipos": [
+    "ppv",
+    "mpv",
+    "mipv_x",
+    "mipv_y"
+  ],
+  "umbrales": 40,
+  "particiones": 8,
+  "muestras": 16,
+  "aciertos": 12,
+  "aciertos_control": 8,
+  "segundos": 53.8538725420367,
+  "ejecuciones": 16,
+  "dos_vueltas": false
+}

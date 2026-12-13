@@ -1,0 +1,5 @@
+modo,variables,aciertos,total,proporcion,aciertos_control,pares_ordenados,total_pares
+ppv,40,9,16,0.5625,6,6,8
+ppv-mpv,80,9,16,0.5625,9,5,8
+ppv-mipv,120,12,16,0.75,7,8,8
+todas,160,12,16,0.75,8,8,8

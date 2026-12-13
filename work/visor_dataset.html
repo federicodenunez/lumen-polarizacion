@@ -1,0 +1,57 @@
+<style>
+#vistahv{margin:25px 0 30px}#vistahv header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#vistahv h2{font-size:25px;font-weight:600;letter-spacing:-.03em;margin:0}
+#vistahv select{appearance:auto;color:#e1e5e8;font:inherit;border:1px solid #414449;background:#1b1e20;border-radius:8px;padding:8px 10px;max-width:100%}
+#vistahv label{color:#bec2c7;font-size:13px}#vistahv input{accent-color:#89e6b7}
+#vistahv .estado{display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:14px 0 20px}
+#vistahv .estado a{color:#89e6b7}#vistahv .fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#vistahv article{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+#vistahv h3{grid-column:1/-1;font-size:15px;font-weight:560;margin:0;display:flex;align-items:center;gap:9px}
+#vistahv h3:before{content:"";border-radius:50%;width:8px;height:8px;background:#fc695d}
+#vistahv article:nth-child(n+6) h3:before{background:#ffdb64}
+#vistahv figure{margin:0;min-width:0}#vistahv img,.pendiente{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:7px;background:#1c1d1f}
+#vistahv figure a{display:block;max-width:none;background:transparent;line-height:normal;cursor:zoom-in}
+#vistahv a:focus-visible,#vistahv figure a:hover{outline:2px solid #89e6b7;outline-offset:2px}
+#vistahv figcaption{font-size:13px;color:#a9adb1;margin-top:6px}#vistahv figcaption i{margin-right:6px}
+#vistahv figcaption em{display:block;font-size:12px}#vistahv .pendiente{display:grid;place-items:center;color:#92959c;font-size:13px}
+#vistahv #ultimo{background:none;max-width:none;line-height:1.5;text-align:left;flex:none;font-size:14px}
+#vistahv [hidden]{display:none}#vistahv article:target{outline:1px solid #8be5b6;outline-offset:5px;border-radius:5px}
+@media(max-width:760px){#vistahv .fotos{grid-template-columns:1fr}#vistahv .estado{gap:8px}#vistahv h2{font-size:22px}}
+</style>
+<main id="vistahv">
+<header><h2>Horizontal y vertical</h2><select aria-label="Elegir filtro de la cámara" id="selector">{{OPCIONES}}</select></header>
+<div class="estado">{{ULTIMO}}<label><input id="automatica" type="checkbox" checked> Actualizar al recibir fotos</label></div>
+{{GALERIA}}
+<p>Abrí una foto para ver el PNG original. Cada porcentaje indica qué parte de la imagen llegó al valor máximo de 255. Los fondos se guardan aparte.</p>
+</main>
+<script>
+(()=>{
+ const elegir=document.getElementById('selector'), auto=document.getElementById('automatica');
+ const galerias=[...document.querySelectorAll('#vistahv .fotos')];
+ function pintar(){
+   const codigo=location.hash.slice(1).split('-')[0];
+   elegir.value=galerias.some(g=>g.id===codigo)?codigo:'ultima';
+   galerias.forEach(g=>{g.hidden=g.id!==(elegir.value==='ultima'?galerias.at(-1).id:elegir.value)});
+   galerias.find(g=>!g.hidden).querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+ }
+ elegir.addEventListener('change',()=>{
+  history.replaceState(null,'',elegir.value==='ultima'?'#':'#'+elegir.value);
+  pintar();
+ });
+ window.addEventListener('hashchange',pintar);
+ pintar();
+ const version='{{VERSION}}';
+ let consultando=false;
+ window.versionDataset=v=>{ if(v!==version&&auto.checked&&!document.hidden) location.reload() };
+ function revisar(){
+   if(consultando||!auto.checked||document.hidden)return;
+   const js=document.createElement('script');consultando=true;
+   js.onload=js.onerror=()=>{consultando=false;js.remove()};
+   js.src='avance.js?t='+Date.now();
+   document.head.appendChild(js);
+ }
+ document.addEventListener('visibilitychange',revisar);
+ auto.addEventListener('change',revisar);
+ if(document.querySelector('progress').value<320) setInterval(revisar,5000);
+})();
+</script>

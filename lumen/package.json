@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Herramientas opcionales de prueba y creación de vistas previas",
+  "devDependencies": {"playwright": "^1.58.0", "sharp": "^0.34.5"}
+}

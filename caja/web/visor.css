@@ -1,0 +1,72 @@
+/* Visor de una toma. Se monta solo al recibir datos de la cámara. */
+dialog:has(#visor){width:min(94vw,740px);max-height:96dvh}
+dialog:has(#visor) #panel{padding:20px 22px}
+dialog:has(#visor) .headrow{margin-bottom:12px}
+dialog:has(#visor) .headrow h2{font-size:24px}
+dialog:has(#visor) .row{margin-top:15px}
+dialog:has(#visor) #saveForm label{margin-top:13px}
+dialog:has(#visor) #saveForm .choices:empty,dialog:has(#visor) #saveForm .note:empty{display:none}
+#visor{position:relative;isolation:isolate;overflow:hidden;background:#171714;color:#f3f0e9;border:1px solid #373733;border-radius:16px;--soft:#aeaca5;--stroke:#32332f;font-variant-numeric:tabular-nums}
+.visorBar{height:51px;display:flex;align-items:center;gap:14px;padding:0 12px 0 18px;border-bottom:1px solid var(--stroke)}
+.visorBar strong,.visorTools{display:flex;align-items:center}
+.visorBar strong{gap:9px;font-size:18px;letter-spacing:-.035em;font-weight:560}
+.visorBar svg{width:18px;height:18px;color:#c7c5bd}
+.visorBar time{border-left:1px solid #42423d;padding-left:14px;font:13px ui-monospace,Menlo,monospace;color:var(--soft);white-space:nowrap}
+.visorTools{margin-left:auto}
+.visorTools .icon{width:35px;min-height:35px;color:#c7c5bd}
+.visorTools .icon:hover,.visorTools .icon:focus-visible{background:#33332f;color:#fff}
+#shotJSON{font:600 15px ui-monospace,Menlo,monospace;letter-spacing:-.1em}
+.visorScreen{background:#080807;position:relative;display:grid;place-items:center;height:clamp(180px,min(38dvh,58vw),424px)}
+dialog:has(#visor) #visor:has(.shotStrip) .visorScreen{height:clamp(158px,min(32dvh,56vw),365px)}
+#shotImage,#shotImage img,#shotImage canvas{width:100%;height:100%;object-fit:contain;display:block}
+#shotImage{position:absolute;inset:0;cursor:zoom-in}
+.reticle{pointer-events:none;position:absolute;inset:16px;opacity:.58;--mark:linear-gradient(#bebec5,#bebec5);background:
+ var(--mark) left top,var(--mark) left bottom,var(--mark) right top,var(--mark) right bottom,
+ var(--mark) left top,var(--mark) left bottom,var(--mark) right top,var(--mark) right bottom;
+ background-repeat:no-repeat;background-size:15px 1.5px,15px 1.5px,15px 1.5px,15px 1.5px,1.5px 15px,1.5px 15px,1.5px 15px,1.5px 15px}
+#shotNotice,#receiving{pointer-events:none;position:absolute;border-radius:7px;font-size:13px;font-weight:460;letter-spacing:-.01em}
+#shotNotice{bottom:18px;max-width:87%;padding:9px 16px;color:#ffc69f;background:#291c14f5;border:1px solid #815334;text-align:center}
+#receiving{right:28px;top:17px;padding:6px 10px;background:#171715e8}
+#shotStats{padding:14px 18px;display:flex;justify-content:space-between;margin:0;border-top:1px solid var(--stroke);gap:14px}
+#shotStats dt{font-size:12px;letter-spacing:0;color:var(--soft);margin-bottom:6px}
+#shotStats dd{font-size:14px;margin:0;font-weight:470}
+.shotStrip{display:flex;position:relative;gap:9px;padding:10px 16px;border-top:1px solid var(--stroke);overflow:auto}
+.shotStrip button{position:relative;flex:none;overflow:hidden;width:64px;aspect-ratio:4/3;background:#080809;border:2px solid transparent;border-radius:7px}
+.shotStrip button[aria-pressed=true]{border-color:var(--accent)}
+.shotStrip img{width:100%;height:100%;object-fit:cover}
+.shotStrip b{position:absolute;left:2px;bottom:2px;background:#121213d9;color:white;border-radius:4px;font-size:11px;padding:1px 4px}
+dialog:has(#visor.enlarged){max-width:none;max-height:none;width:100vw;height:100dvh;border:0;border-radius:0;overflow:hidden;background:#070708}
+dialog:has(#visor.enlarged) #panel{height:100%;padding:0}
+dialog:has(#visor.enlarged) #panel>*:not(#visor){display:none}
+#visor.enlarged{height:100%;display:flex;flex-direction:column;border-radius:0;border:none}
+#visor.enlarged .visorScreen{flex:1;min-height:0}
+#visor.enlarged #shotImage{cursor:zoom-out}
+#visor.enlarged .visorBar,#visor.enlarged #shotStats,#visor.enlarged .shotStrip{flex-shrink:0}
+@media(max-width:560px){
+  dialog:has(#visor) #panel{padding:13px}
+  dialog:has(#visor) .headrow h2{font-size:21px}
+  dialog:has(#visor) .headrow{margin-bottom:7px}
+  #visor{border-radius:12px}
+  .visorBar{height:46px;padding:0 5px 0 12px;gap:8px}
+  .visorBar strong{font-size:16px;gap:5px}
+  .visorBar time{padding-left:8px;font-size:11px}
+  .visorTools .icon{width:30px}
+  .visorBar svg{width:16px;height:16px}
+  #shotStats{display:grid;grid-template-columns:1fr 1fr;padding:11px 15px;gap:10px}
+  #shotStats dt{font-size:11px;margin-bottom:2px}
+  #shotStats dd{font-size:13px}
+  #shotNotice{bottom:13px;font-size:12px;padding:6px 11px}
+  #receiving{font-size:11px}
+  .reticle{inset:10px}
+  dialog:has(#visor) .row button{padding:0 9px;font-size:14px}
+}
+@media(max-width:390px){
+  .visorBar strong svg{display:none}
+  .visorTools .icon{width:28px}
+  .visorBar time{font-size:10px}
+}
+
+#visor + p{margin-top:13px}
+#visor:has(#shotFile) #shotNotice{animation:hideNotice .4s 3s forwards}
+#visor.enlarged #shotNotice{visibility:hidden}
+@keyframes hideNotice{to{opacity:0}}

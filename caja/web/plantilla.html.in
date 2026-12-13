@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La caja real sin lente</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2327221e' d='M16 1 31 9v14l-15 8L1 23V9Z'/%3E%3Cpath d='M1 9l15 8 15-8M16 17v14' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="mast"><div class="wrap top">
+ <div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M20 1 37 10.5 20 20 3 10.5Z M3 14l15.5 8.7V39L3 30.2Z"/><path d="M22 22.5 37 14v4.3l-15 8.5zM22 28.7l15-8.5v4.2l-15 8.5zM22 34.8 37 26.3v4.2L22 39z"/></svg><span>La caja real sin lente</span></div>
+ <div class="modes" role="group" aria-label="Modo de uso">
+   <button id="train" aria-pressed="true">Entrenar</button>
+   <button id="predict" aria-pressed="false">Predecir</button>
+ </div>
+ <nav>
+   <button id="library" class="flat"><i data-i="grid"></i><span>Muestras</span><b id="count">0</b></button>
+   <div class="sep"></div>
+   <button class="icon" id="settings" title="Ajustes" aria-label="Ajustes"><i data-i="settings"></i></button>
+   <button class="icon" id="help" title="Cómo usar la caja" aria-label="Cómo usar la caja"><i data-i="help"></i></button>
+ </nav>
+</div></header>
+<main class="wrap">
+ <div class="heading">
+   <div aria-live="polite"><h1 id="title">Enseñale a la caja</h1><p id="subtitle">Poné un objeto en la caja, sacá una foto y dale un nombre.</p></div>
+   <button id="demo" class="flat"><i data-i="playcircle"></i>Probar sin cámara</button>
+ </div>
+ <section class="movie" id="movie" aria-label="Animación del recorrido de la luz">
+  <div class="filmhead"><div class="step"><span id="caption" role="status"></span></div>
+  <button class="icon" id="expand" title="Pantalla completa" aria-label="Pantalla completa"><i data-i="expand"></i></button></div>
+  <div id="optics"></div>
+ </section>
+ <div id="actions">
+  <div class="buttons" id="photoActions"><button class="primary" id="take"><i data-i="camera"></i>Sacar foto</button>
+   <button class="secondary" id="upload"><i data-i="upload"></i>Subir foto</button></div>
+  <div class="buttons" id="startActions" hidden>
+   <button class="primary" id="runDemo"><i data-i="playcircle"></i>Probar sin cámara</button>
+   <button class="secondary" id="goTrain"><i data-i="layers"></i>Entrenar con mis fotos</button>
+  </div>
+ </div>
+ <div id="status" role="status"></div>
+ <section id="result" hidden></section>
+ <section id="progress" hidden><div class="spinner"></div><span id="computing">Analizando la luz…</span></section>
+ <section id="recent" hidden></section>
+ <footer><div><i data-i="lock"></i><span id="privacy">Tus fotos se guardan en este navegador.</span></div><button class="flat" id="setup"><i data-i="sliders"></i><span id="setupText">1 foto por muestra</span></button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div id="panel"></div></dialog>
+<input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/bmp" id="file" hidden>
+<input type="file" accept=".json" id="restore" hidden>
+<div id="toast" role="status" hidden></div>
+<template id="camAsset"><!--CAMERA--></template>
+<script>/*SCRIPT*/</script>
+</body></html>

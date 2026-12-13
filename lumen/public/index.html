@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Lumen · Cámara sin lente</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2309090b'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%235de7be' stroke-width='7' stroke-dasharray='6.45 3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="lumen.css">
+</head>
+<body>
+<svg class="simbolos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.4h8"/></symbol>
+ <symbol id="i-visor" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><circle cx="12" cy="12" r="4"/></symbol>
+ <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M15 4h5v5m0-5-6 6M9 20H4v-5m0 5 6-6"/></symbol>
+ <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol>
+ <symbol id="i-encender" viewBox="0 0 24 24"><path d="M12 2v10M6.3 5.9a9 9 0 1 0 11.4 0"/></symbol>
+ <symbol id="i-apagar" viewBox="0 0 24 24"><path d="M12 2v6M5.4 6.7a9 9 0 0 0 12.2 13.1m2.7-3.5a9 9 0 0 0-2.7-10.4M3 3l18 18"/></symbol>
+ <symbol id="i-camara" viewBox="0 0 24 24"><path d="M7 6l1.8-2.7h6.4L17 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.5" r="4"/></symbol>
+ <symbol id="i-flecha" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<header>
+ <div class="marco fila">
+  <div class="grupo">
+   <div class="marca">
+    <img class="brandcam" src="/camara.svg" alt="">
+   </div>
+   <h1>Panel de captura</h1>
+  </div>
+  <nav><button data-view="captura">Captura</button><button data-view="predecir">Predicción</button><button data-view="guia">Guía visual</button><a href="/slides">Slides</a></nav>
+  <div class="grupo dispositivos">
+   <button id="connect" class="accion"><span class="estado" id="usb"></span><span id="connText">Conectar equipo</span></button>
+   <button class="icono" id="teclas" aria-label="Atajos de teclado" title="Atajos de teclado (?)" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-teclado"/></svg></button>
+  </div>
+ </div>
+</header>
+<main class="marco">
+ <p id="conexion" role="status"></p><div id="captura">
+ <div class="panel">
+  <section class="caja luces" aria-labelledby="tituloLuces">
+   <div class="fila">
+    <h2 id="tituloLuces" class="titulo"><svg aria-hidden="true"><use href="#i-sol"/></svg>Iluminación</h2>
+    <span id="count" aria-live="polite">Serie real</span>
+   </div>
+   <div id="lamparas" role="group" aria-label="Control de los ocho LED"></div>
+   <div class="acciones">
+    <button class="accion" id="probar" disabled title="Probar los LED del 1 al 8">
+     <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.9l12.1 7.5a1 1 0 0 1 0 1.8L7.5 20.4a1 1 0 0 1-1.5-.9z"/></svg>
+     <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+     <span id="textoPrueba">Probar 1 → 8</span>
+    </button>
+    <button class="accion" id="todos" disabled><svg aria-hidden="true"><use href="#i-encender"/></svg>Prender todos</button>
+    <button class="accion" id="cero" disabled title="Apagar todos (0)" aria-keyshortcuts="0"><svg aria-hidden="true"><use href="#i-apagar"/></svg>Apagar todos</button>
+   </div>
+   <p class="aviso" id="nota" role="alert"></p>
+  </section>
+
+  <section class="caja camara" aria-labelledby="tituloCamara">
+   <div class="fila">
+    <h2 class="titulo" id="tituloCamara"><svg aria-hidden="true"><use href="#i-camara"/></svg>Cámara</h2>
+    <span class="sensor mono" id="sensor">GC2145</span>
+   </div>
+   <div class="modos" id="modo" role="radiogroup" aria-label="Modo de captura">
+    <label class="opcion" title="Color con exposición automática y encuadre recortado">
+     <input id="color" type="radio" name="modo" value="color">
+     <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.5">
+      <circle cx="12" cy="8" r="5.6" stroke="#ff7c82" fill="#ff7c8222"/><circle cx="7.6" cy="15.4" r="5.6" stroke="#6ebaff" fill="#6ebaff22"/><circle cx="16.4" cy="15.4" r="5.6" stroke="#7adea8" fill="#7adea822"/>
+     </svg>
+     <span><b>Color rápido</b><small>320 × 240<span class="extra"> · JPEG · Recorte</span></small></span>
+     <span class="duracion mono">≈ 4 s</span>
+    </label>
+    <label class="opcion" title="Sensor completo en gris con exposición automática">
+     <input id="bayer" type="radio" name="modo" value="bayer">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18" stroke-width="1.2"/><path d="M4 9h5v6H4zm5-5h6v5H9zm6 5h5v6h-5zm-6 6h6v5H9z" stroke="none" fill="currentColor" opacity=".6"/></svg>
+     <span><b>Bayer auto</b><small>1600 × 1200<span class="extra"> · PNG · Sensor completo</span></small></span>
+     <span class="duracion mono">≈ 28 s</span>
+    </label>
+    <label class="opcion" title="Bayer de 1600 × 1200 a 25 ms y ganancia 85. Toma en unos 1,5 s y archivo en unos 24 s.">
+     <input id="fijo" type="radio" name="modo" value="fijo" checked>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 2v4m-3-4h6m3.1 6.7 1.8-1.8M12 9.5V14l2.5 1.7"/></svg>
+     <span><b>Bayer 25 ms</b><small>1600 × 1200<span class="extra"> · PNG · Ganancia 85</span></small></span>
+     <span class="duracion mono">≈ 1,5 s · toma</span>
+    </label>
+   </div>
+   <div class="take"><button class="accion" id="upload"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Subir fotos</button>
+   <button class="accion" id="foto" aria-keyshortcuts="C" disabled>
+    <svg aria-hidden="true"><use href="#i-camara"/></svg><span id="textoFoto">Sacar foto</span><kbd aria-hidden="true">C</kbd>
+   </button>
+   </div><p id="estadoFoto" class="aviso" role="status"></p>
+  </section>
+
+  <section class="caja visor" id="visor" aria-busy="false" aria-labelledby="tituloVisor">
+   <div class="fila cabecera-foto">
+    <div class="grupo">
+     <h2 class="titulo" id="tituloVisor"><svg aria-hidden="true"><use href="#i-visor"/></svg>Visor</h2>
+     <time id="horaFoto" hidden></time>
+    </div>
+    <div class="grupo herramientas" id="herramientas" hidden>
+     <a class="icono" id="ficha" target="_blank" rel="noopener" title="Ver datos de la foto (JSON)" aria-label="Ver datos de la foto en JSON">{ }</a>
+     <a class="icono" id="descarga" download title="Descargar foto" aria-label="Descargar foto"><svg aria-hidden="true"><use href="#i-descargar"/></svg></a>
+     <a class="icono" id="original" target="_blank" rel="noopener" title="Abrir original" aria-label="Abrir original en otra pestaña"><svg aria-hidden="true"><use href="#i-abrir"/></svg></a>
+    </div>
+   </div>
+   <figure class="pantalla">
+    <div id="espera"><svg aria-hidden="true"><use href="#i-visor"/></svg><span id="textoEspera">Acá vas a ver tu primera foto</span></div>
+    <a id="ampliar" hidden target="_blank" rel="noopener" title="Abrir foto original"><img id="imagen" alt=""></a>
+    <span id="etapa" class="en-curso" role="status">Mantené los LED como están durante la toma.</span>
+   </figure>
+   <dl class="pie-foto" id="datosFoto" hidden>
+    <div><dt>LED en la foto</dt><dd id="nombreFoto"></dd></div>
+    <div><dt>Resolución</dt><dd id="tamanoFoto"></dd></div>
+    <div><dt>Exposición</dt><dd id="exposicion"></dd></div>
+    <div><dt>Brillo medio</dt><dd id="brillo"></dd></div>
+   </dl>
+   <div class="under"><div class="choices"><select id="filter" aria-label="Filtro"></select><div id="axis"><button data-pol="H">H</button><button data-pol="V">V</button></div></div><button id="predict" class="accion mint"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg>Predecir</button></div>
+  </section>
+ </div>
+
+ <section class="galeria" id="galeria" aria-label="Fotos" hidden>
+  <div class="fila">
+   <div class="grupo tabs"><button id="samples" aria-pressed="true">Serie real <small>208</small></button><button id="mine" aria-pressed="false">Mis fotos <small id="myCount">0</small></button></div>
+   <div class="grupo">
+    <span id="posicion" class="mono"></span>
+    <button class="icono" id="anterior" title="Foto más reciente (←)" aria-label="Foto más reciente" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-flecha"/></svg></button>
+    <button class="icono" id="siguiente" title="Foto más antigua (→)" aria-label="Foto más antigua" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+   </div>
+  </div>
+  <div id="miniaturas"></div>
+ </section>
+ </div>
+ <section id="predecir" hidden></section>
+ <section id="guia" hidden><div class="lead"><div><small class="tag">PROTOCOLO &nbsp; / &nbsp; 01 — 13</small><h2>¿Podemos leer la polarización sin lente?</h2><p>Encendemos una luz, giramos una lámina y medimos qué cambia en el sensor.</p></div><a class="accion mint" href="/slides" target="_blank" rel="noopener">Ver presentación ↗</a></div>
+<figure class="caja lab">
+<div class="fila"><div class="grupo"><span class="tag">MONTAJE</span><span class="mono">LED 3</span></div><div class="toggle"><button data-g="H" aria-pressed="true">Horizontal</button><button data-g="V" aria-pressed="false">Vertical</button></div></div>
+<svg viewBox="0 0 940 285" id="bench" aria-label="La luz del LED pasa por el polarizador y el filtro y deja un patrón en el sensor sin lente" role="img">
+ <defs>
+  <linearGradient id="beam"><stop stop-color="#ff5145" stop-opacity=".7"/><stop offset="1" stop-color="#ffb956" stop-opacity=".07"/></linearGradient>
+  <radialGradient id="bulb"><stop stop-color="#fff"/><stop offset=".25" stop-color="#ff9995"/><stop offset=".72" stop-color="#ff4138"/><stop offset="1" stop-color="#812d23"/></radialGradient>
+  <linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#96ffe0" stop-opacity=".38"/><stop offset="1" stop-color="#112825" stop-opacity=".28"/></linearGradient>
+  <pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 3H8" stroke="#a7ffe3" stroke-width="2"/></pattern>
+  <pattern id="mesh" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 0H11V11" stroke="#648392" stroke-width="1"/></pattern>
+ </defs>
+ <g transform="translate(82 53) skewY(-21)" stroke="#757581"><rect width="54" height="165" x="-24" y="-12" rx="8" fill="#252628"/><g id="sources"></g></g>
+ <path d="M85 94L285 67V200Z M285 67L496 78V181L285 200Z M496 78L686 57V209L496 181Z" fill="url(#beam)" stroke="none"/>
+ <g transform="translate(240 70) skewY(-21)" stroke="#79eac7"><rect width="94" height="155" rx="8" fill="url(#glass)"/><rect id="plate" x="4" y="4" width="86" height="147" rx="5" fill="url(#lines)" stroke="none"/></g>
+ <g transform="translate(451 70) skewY(-21)" stroke="#c3c2cd"><rect width="94" height="155" rx="8" fill="#909bad3a"/><path d="M14 40l50-28m-50 60 68-41M10 111l72-44m-58 68 57-37" stroke="#ffffff60" stroke-width="15"/></g>
+ <g transform="translate(655 59) skewY(-21)" stroke="#70747d"><rect width="105" height="176" rx="8" fill="#292c32"/><rect x="10" y="11" width="85" height="154" rx="4" fill="#101319"/><rect x="14" y="15" width="77" height="146" fill="url(#mesh)"/></g>
+ <g stroke="#ffbd92" stroke-width="2" stroke-dasharray="6 9" class="rays"><path d="M87 94L280 118 490 118 694 62M87 94L280 144 490 144 694 176M87 94L280 91 490 91 694 126"/></g>
+ <path d="M778 127h36m-8-8 8 8-8 8" stroke="#999"/>
+ <image id="optical" href="fotos/filtro13_polH_pos3.webp" x="828" y="80" width="106" height="90"/>
+ <g text-anchor="middle" fill="#eaeaf0" stroke="none" font-size="19"><text x="86" y="264">LED</text><text x="284" y="264">Lámina</text><text x="498" y="264">Filtro 13</text><text x="704" y="264">GC2145</text><text x="879" y="264">Patrón</text></g>
+</svg>
+<figcaption id="gcaption"></figcaption></figure>
+<div class="steps">
+<article><small>01 / ELECTRÓNICA</small><h3>Armá la línea de luces</h3><p>Conectá los LED 1 a 8 a los pines D2 a D9 del Arduino UNO. Usá una resistencia de 220 Ω por LED y un retorno común a GND. Los cinco primeros son rojos y los otros tres, amarillos.</p><a href="/plano.png" target="_blank" rel="noopener">Ver diagrama de conexión ↗</a></article>
+<article><small>02 / ÓPTICA</small><h3>Fijá el sensor y la lámina</h3><p>Usá una ESP32-CAM con GC2145 sin lente frente a la fila. Cubrí los ocho LED con una sola lámina polarizadora. Marcá los ejes H y V a 90°. Poné el filtro numerado delante del sensor y bloqueá la luz ambiente. Registrá la distancia y el orden de tus filtros.</p></article>
+<article><small>03 / CONEXIÓN</small><h3>Prepará las dos placas</h3><p>El kit incluye OchoLEDs para el UNO y DiffuserUSB para la cámara, con las opciones de compilación. Si ya tienen esos programas, cerrá el monitor serie y elegí «Conectar equipo» en Chrome o Edge de escritorio. Cada USB se autoriza por separado.</p><a href="/montaje.zip" download>Descargar código, plano y resultados ↓</a></article>
+<article><small>04 / CAPTURA</small><h3>Una referencia y ocho fotos</h3><p>Seleccioná Bayer 25 ms, ganancia 85, 1600 × 1200. Con los LED apagados sacá el fondo. Después activá un LED por vez, del 1 al 8, y guardá cada foto. Mantené el montaje quieto hasta que termine la descarga. El control marca saturación si más del 1 % de los píxeles alcanza 250 sobre 255.</p></article>
+<article><small>05 / PARES</small><h3>Girá solo la lámina</h3><p>En los filtros impares hacé H y después V. En los pares, V y después H. Así podés pasar al siguiente filtro sin volver a girar la lámina. Repetí la referencia en cada orientación. Los 13 filtros dieron 208 fotos y 26 fondos.</p><button data-view="captura">Volver al panel →</button></article>
+<article><small>06 / PREDICCIÓN</small><h3>Evaluá una posición nueva</h3><p>Para comparar una foto, elegí el filtro que usaste y pulsá «Predecir». Para el ensayo completo reunimos 13 fotos del mismo LED y orientación. TabPFN recibe la proporción, el brillo y las coordenadas medias de los píxeles que superan 40 umbrales. Cada prueba deja afuera un LED entero.</p><button data-view="predecir">Ver la evaluación →</button></article>
+</div>
+<div class="caja compare"><div class="fila"><h2>El mismo LED, dos orientaciones</h2><span class="tag">F13 · LED 3</span></div><div class="two"><figure><img loading="lazy" src="fotos/filtro13_polH_pos3.webp"><figcaption>Horizontal · brillo medio 79,12</figcaption></figure><figure><img loading="lazy" src="fotos/filtro13_polV_pos3.webp"><figcaption>Vertical · brillo medio 91,68</figcaption></figure></div></div>
+</section>
+ <footer class="fila"><span>Lumen &nbsp; / &nbsp; Cámara sin lente</span><button data-view="guia">Cómo repetir el experimento ↗</button></footer>
+</main>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="file" multiple hidden>
+<dialog id="modal"></dialog>
+<dialog id="ayuda" aria-labelledby="tituloAyuda">
+ <div class="fila">
+  <h2 id="tituloAyuda">Atajos de teclado</h2>
+  <button class="icono" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ </div>
+ <dl>
+  <div class="atajo"><dt>Seleccionar LED</dt><dd><kbd>1</kbd> – <kbd>8</kbd></dd></div>
+  <div class="atajo"><dt>Apagar todos</dt><dd><kbd>0</kbd></dd></div>
+  <div class="atajo"><dt>Sacar foto</dt><dd><kbd>C</kbd></dd></div>
+  <div class="atajo"><dt>Recorrer las fotos</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+  <div class="atajo"><dt>Ver atajos</dt><dd><kbd>?</kbd></dd></div>
+  <div class="atajo"><dt>Cerrar esta ventana</dt><dd><kbd>Esc</kbd></dd></div>
+ </dl>
+</dialog>
+<script src="usb.js"></script><script src="app.js"></script></body></html>
