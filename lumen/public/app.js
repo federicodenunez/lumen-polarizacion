@@ -181,30 +181,53 @@ function analysis(){
  const far=best.d>.32||p.mean<3,unclear=far||diff<.012;
  const verdict=own?(far?'Sin coincidencia':formatAxis(best.pol)):formatAxis(fold.prediccion);
  const pv=own?null:+fold.prob_V*100;
- const mode=own?'Similitud · '+frames.length+' foto'+(frames.length===1?'':'s'):'TabPFN 3.5 · 13 filtros';
- const labels=own?frames.map(x=>'F'+pad(x.f)).join(' · '):'LED '+p.led+' · '+formatAxis(p.pol)+' · 13 fotos';
+ const mode=own?'Similitud local':'TabPFN 3.5 · Resultado de la serie';
+ const strip=own?[...frames]:photos.filter(q=>q.led===p.led&&q.pol===p.pol);
+ strip.sort((a,b)=>a.f-b.f);
+ const index=strip.indexOf(p);
+ const caption=[own?(p.leds?.length?'LED '+p.leds.join(', '):'Mi foto'):'LED '+p.led,p.pol,'Filtro '+pad(p.f)].filter(Boolean).join(' · ');
  const ordered=[...unique].sort((a,b)=>a.led-b.led);
  $('predecir').innerHTML=`
- <div class="lead"><div><small class="tag">${own?'MIS FOTOS':'SERIE REAL'} &nbsp; / &nbsp; ${labels}</small><h2>Predicción de polarización</h2><p>${own?'Comparamos el patrón de luz con las referencias del mismo filtro.':'Evaluación guardada de la serie completa. La imagen muestra uno de los 13 filtros.'}</p></div>
+ <div class="lead"><div><h2>Predicción de polarización</h2></div>
  <div class="grupo"><button class="accion wide" data-view="captura">Volver al visor</button><button class="accion mint" id="newPred">Subir y predecir</button></div></div>
- <div class="analysis"><figure><img alt="${esc(label(p))}" src="${url(p)}"></figure>
- <div class="result caja"><div class="fila"><span class="tag">${mode.toUpperCase()}</span><span class="mono">F${pad(p.f)}</span></div>
+ <div class="analysis"><figure class="sequence">
+ <div class="frame"><img alt="${esc(caption)}" src="${url(p)}"></div>
+ <figcaption>
+ <button class="step-photo" id="prevFrame" aria-label="Filtro anterior" title="Filtro anterior (←)" ${strip.length<2?'hidden':''}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+ <span aria-live="polite" id="frameCaption">${esc(caption)}</span>
+ <button class="step-photo" id="nextFrame" aria-label="Filtro siguiente" title="Filtro siguiente (→)" ${strip.length<2?'hidden':''}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+ </figcaption></figure>
+ <div class="result caja"><div class="fila"><span class="tag">${mode.toUpperCase()}</span></div>
  <div class="answer">${verdict}</div>
  ${own?`<p class="desc">${far?'La imagen está muy lejos de los patrones del banco. Revisá el filtro, la exposición y el encuadre.':(unclear?'Hay poca separación entre orientaciones. ':'')+'Es la orientación de la referencia más parecida. Esta estimación local usa una grilla de 20 × 15 zonas de brillo y no está validada en otro montaje.'}</p>`:`<div class="fila"><span>H &nbsp; ${num(100-pv)} %</span><span>V &nbsp; ${num(pv)} %</span></div><div class="bar"><i style="width:${100-pv}%"></i></div><div class="${fold.prediccion===p.pol?'good':'bad'}">${fold.prediccion===p.pol?'Acierto':'Error'} · Lámina real ${formatAxis(p.pol).toLowerCase()}${Math.abs(pv-50)<3?' · Cerca del umbral':''}</div>`}
  <div class="rule"></div><div class="fila"><h2>${far?'Patrón fuera de rango':'LED estimado · '+best.led}</h2><span class="sensor">Similitud local</span></div>
  <div class="scale">${ordered.map(q=>`<div class="${q===best?'best':''}" style="height:${Math.max(3,100*q.weight/best.weight)}%"><span>${q.led}</span></div>`).join('')}</div>
- <p class="explain">${own?'La luz se compara con las ocho posiciones de referencia.':'Calculado ahora con la foto del visor y referencias de la orientación opuesta.'} Las barras muestran similitud relativa.</p>
- ${p.warning?'<p class="bad">Saturación · '+num(p.sat)+' % de píxeles al máximo.</p>':''}
+ <p class="explain">Las barras comparan la luz de la foto visible con la de cada LED.</p>
+ <p class="bad saturation">${p.warning?'Saturación · '+num(p.sat)+' % de píxeles al máximo.':''}</p>
  </div></div>
  <div class="fila"><h2>Prueba por posición</h2><a class="link" href="/predicciones.csv" download>Descargar CSV ↓</a></div>
  <p class="desc" style="margin:9px 0 16px">Cada botón muestra la predicción de TabPFN al dejar ese LED fuera del entrenamiento.</p>
  ${['H','V'].map(k=>'<div class="grid-results">'+loo.filter(r=>r.polaridad===k).map(r=>`<button data-case="${r.led_test}${r.polaridad}" class="${r===fold?'selected':''}">LED ${r.led_test} · ${k}<span class="${r.polaridad===r.prediccion?'good':'bad'}">${r.prediccion} ${r.polaridad===r.prediccion?'✓':'×'}</span></button>`).join('')+'</div>').join('')}
  <div class="two"><div><div class="number good">13 / 16 · 81,25 %</div>Con etiquetas reales</div><div><div class="number">8 / 16 · 50 %</div>Control con etiquetas mezcladas</div></div>
- <p class="desc" style="margin-top:18px">Ocho pruebas con siete LED para entrenar y uno para evaluar. Cada muestra reúne 13 filtros. Usamos 40 umbrales y 160 variables. Una sola ronda y una mezcla de control no bastan para aislar el efecto de la polarización. Falta repetir el ensayo de forma independiente.</p>
+ <p class="desc" style="margin-top:18px">TabPFN estima la orientación a partir de la serie completa de cada LED. Usamos 40 umbrales y 160 variables. Falta repetir el ensayo de forma independiente para distinguir el efecto de la polarización de otros cambios de luz.</p>
  `;
  $('newPred').onclick=()=>upload(true);
+ for(const [direction,key] of [[-1,'prevFrame'],[1,'nextFrame']]){
+   if(strip.length<2)break;
+   const other=strip[(index+direction+strip.length)%strip.length];
+   const preload=new Image();preload.src=url(other);
+   $(key).onclick=()=>{
+     if(busy)return;
+     select(other);analysis();$(key).focus({preventScroll:true})
+   }
+ }
  all('[data-case]').forEach(b=>b.onclick=()=>{axis=b.dataset.case[1];sample(+b.dataset.case[0]);analysis();window.scrollTo(0,0)});
 }
+window.addEventListener('keydown',e=>{
+ if(view!=='predecir'||e.altKey||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]'))return;
+ const key=({ArrowLeft:'prevFrame',ArrowRight:'nextFrame'})[e.key];
+ if(key&&$(key)&&!$(key).hidden){e.preventDefault();$(key).click()}
+});
 function guide(a){
  $('lines').setAttribute('patternTransform',a==='V'?'rotate(90)':'rotate(0)');
  $('optical').setAttribute('href','/fotos/filtro13_pol'+a+'_pos3.webp');

@@ -12,7 +12,7 @@ Las dos vistas abren los PNG Bayer originales. La orientación de la lámina es 
 
 ## 1. Probar sin hardware
 
-En el panel elegí un filtro, H o V y un LED. Pulsá **Predecir**. Podés recorrer los aciertos y errores de la serie de laboratorio, subir una foto o usar la cámara del dispositivo. En **Guía visual** girá la lámina para comparar el brillo. En **Slides** avanzá con clic o →, retrocedé con ← y usá F para pantalla completa.
+En el panel elegí un filtro, H o V y un LED. Pulsá **Predecir**. Las flechas debajo de la imagen o las teclas ← y → recorren las fotos del LED elegido sin cambiar la orientación. Podés recorrer los aciertos y errores de la serie de laboratorio, subir una foto o usar la cámara del dispositivo. En **Guía visual** girá la lámina para comparar el brillo. En **Slides** avanzá con clic o →, retrocedé con ← y usá F para pantalla completa.
 
 Para correr el sitio en tu computadora necesitás Git y Python 3.12. Ejecutá los comandos desde una terminal. La descarga completa incluye cerca de 300 MB de datos.
 
