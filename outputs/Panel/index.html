@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Panel de captura</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2309090b'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%235de7be' stroke-width='7' stroke-dasharray='6.45 3'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme:dark;
+  --bg:#09090b; --surface:#121214; --border:#2b2b2f;
+  --text:#f6f6f7; --sub:#a5a5af; --accent:#64eac3;
+  --tint:#132924; --bright:#91f5d8; --amber:#fbc466; --red:#ff8179;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --gutter:clamp(18px,4vw,64px); --gap:20px; --pad:22px;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,dl,dd,figure{margin:0}
+body{color:var(--text);background:var(--bg);letter-spacing:-.012em}
+h1,h2{font-size:18px;line-height:24px;font-weight:600;letter-spacing:-.032em}
+button,a{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:0}
+button,a,.opcion{transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s,transform .15s}
+button:disabled,.opcion:has(input:disabled){cursor:default;opacity:.5}
+button:active:enabled{transform:scale(.978)}
+button:focus-visible,a:focus-visible,.opcion:has(:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:#63e7c33d;color:white}
+svg{display:block;flex-shrink:0;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.simbolos{position:absolute;width:0;height:0;overflow:hidden}
+.mono,time,kbd{font-family:var(--mono);font-weight:400;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.fila,.grupo,.titulo,.accion,.icono,.opcion,.marca,.estado,.pie-foto,.atajo{display:flex;align-items:center}
+.fila,.atajo{justify-content:space-between;gap:12px}
+.grupo,.titulo{gap:10px}
+.titulo>svg{color:#c6c6ce;width:20px;height:20px}
+.marco{max-width:1192px;width:calc(100% - var(--gutter)*2);margin-inline:auto}
+header{border-bottom:1px solid #242427}
+header .marco{height:72px}
+.marca{gap:10px;font-weight:650;font-size:23px;letter-spacing:-.058em}
+#logo{width:32px;height:32px;color:var(--accent);fill:currentColor;stroke:none}
+h1{font-size:15px;color:#bbbcc3;font-weight:500;letter-spacing:-.025em}
+.dispositivos{gap:22px;font-size:13px;font-weight:500;color:#d2d2d7}
+.estado{gap:9px;white-space:nowrap}
+.estado:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px #ffbc4c13}
+.estado.ok:before{background:var(--accent);box-shadow:0 0 0 3px #64eac314,0 0 11px #54efb635}
+.estado.busy:before{background:#8ec6ff;box-shadow:0 0 0 3px #89c6ff20}
+.icono{border-radius:8px;height:33px;width:33px;justify-content:center;color:#b7b7c0}
+.icono:enabled:hover,a.icono:hover{background:#27272b;color:white}
+.icono:disabled{opacity:.32}
+#teclas{border:1px solid var(--border);width:38px}
+#teclas svg{width:20px;height:20px}
+main.marco{margin-block:30px 32px}
+#conexion,.aviso{color:var(--amber);font-size:13px}
+#conexion:not(:empty){margin-bottom:16px}
+.aviso:not(:empty){margin-top:12px}
+#estadoFoto.error,#nota{color:var(--red)}
+.panel{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(468px,1fr);grid-template-areas:"visor luces" "visor camara";gap:var(--gap)}
+.caja{background:var(--surface);border:1px solid var(--border);border-radius:17px;min-width:0}
+.luces,.camara{padding:var(--pad)}
+.luces{grid-area:luces}
+#count,.sensor{font-size:13px;font-variant-numeric:tabular-nums;color:var(--sub)}
+#count.encendido{color:var(--accent)}
+#lamparas{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:20px 0 15px}
+.luz{
+  --rgb:255,75,82;--oscuro:#60252a;--reflejo:#ce535a;--medio:#943439;--vivo:#ff3742;
+  min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;height:91px;border:1px solid #323235;border-radius:11px;background:linear-gradient(#202023,#19191c);
+  color:#c3c3cb;box-shadow:inset 0 1px 0 #ffffff05,0 1px 2px #0003
+}
+.luz:nth-child(n+6){--rgb:255,200,49;--oscuro:#604220;--reflejo:#dfaa48;--medio:#94661f;--vivo:#ffbd19}
+.luz b{font:500 14px/1 var(--mono)}
+.luz i{
+  display:block;border-radius:50%;width:clamp(22px,2.2vw,29px);aspect-ratio:1;
+  box-shadow:0 0 0 3px #0e0e10,0 0 0 4px #343437,inset 0 1px 2px #ffffff2b,inset 0 -2px 3px #0004;
+  background:radial-gradient(circle at 40% 29%,var(--reflejo),var(--medio) 38%,var(--oscuro) 88%);transition:box-shadow .2s
+}
+.luz:hover:enabled{border-color:rgba(var(--rgb),.62);color:white}
+.luz[aria-pressed=true]{
+  background:linear-gradient(rgba(var(--rgb),.17),rgba(var(--rgb),.06));border-color:rgba(var(--rgb),.7);
+  box-shadow:inset 0 0 15px rgba(var(--rgb),.07);color:#fff
+}
+.luz[aria-pressed=true] i{
+  background:radial-gradient(circle at 48% 45%,#fff 2%,#fff6d3 14%,rgb(var(--rgb)) 55%,var(--vivo) 85%);
+  box-shadow:0 0 0 2px #151515,0 0 0 3px rgba(var(--rgb),.46),0 0 21px rgba(var(--rgb),.82),inset 0 0 5px #ffffff99
+}
+.luz[aria-pressed=true]::after{content:"";position:absolute;bottom:6px;width:12px;height:2px;border-radius:5px;background:rgb(var(--rgb))}
+.acciones{display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:8px}
+.accion{justify-content:center;gap:7px;font-size:13px;font-weight:550;line-height:1.2;min-height:38px;padding:0 6px;background:#1d1d20;border:1px solid #343438;border-radius:9px;color:#ebebed;white-space:nowrap}
+.accion svg{width:16px;height:16px}
+.accion:enabled:hover{background:#28282c;border-color:#48484f;color:white}
+#probar.activo{color:var(--accent);border-color:#337161;background:var(--tint)}
+#probar .stop,#probar.activo .play{display:none}
+#probar.activo .stop{display:block}
+.camara{grid-area:camara;display:flex;flex-direction:column}
+.sensor{font-size:12px;letter-spacing:.02em}
+.modos{display:grid;gap:8px;margin:18px 0}
+.opcion{position:relative;cursor:pointer;gap:13px;padding:10px 15px;min-height:62px;border:1px solid var(--border);border-radius:10px;background:#19191c}
+.opcion:has(:enabled):hover{background:#1f1f23;border-color:#4a4a50}
+.opcion:has(:checked){border-color:#439e85;background:linear-gradient(110deg,#152d27,#12211f)}
+.opcion input{appearance:none;order:3;cursor:inherit;width:16px;height:16px;margin:0;border-radius:50%;border:1.5px solid #66666f;flex:none;display:grid;place-items:center;outline:none}
+.opcion input:checked{border-color:var(--accent)}
+.opcion input:checked:after{content:"";background:var(--accent);width:8px;height:8px;border-radius:50%}
+.opcion svg{height:23px;width:23px;color:#bdbdc6}
+.opcion:has(:checked) svg{color:var(--accent)}
+.opcion b{font-weight:550;font-size:14px;letter-spacing:-.015em;display:block}
+.opcion small{display:block;font-size:12px;color:var(--sub);margin-top:1px;font-variant-numeric:tabular-nums}
+.duracion{font-size:12px;color:#b3b3be;margin-left:auto;white-space:nowrap}
+#foto{width:100%;margin-top:auto;height:46px;background:var(--accent);color:#06281f;border:0;font-size:15px;font-weight:630;gap:9px;border-radius:10px;position:relative}
+#foto:enabled:hover{background:var(--bright);color:#041d16}
+#foto svg{width:20px;height:20px;stroke-width:1.9}
+#foto kbd{position:absolute;right:14px;border-color:#06281f45;background:#ffffff20;color:inherit}
+#foto.ocupada{opacity:1;background:var(--tint);color:var(--accent)}
+#foto.ocupada svg,#foto.ocupada kbd{display:none}
+#foto.ocupada:before{content:"";width:15px;height:15px;border:2px solid #64eac347;border-top-color:var(--accent);border-radius:50%;animation:girar 1s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+#estadoFoto{color:var(--accent)}
+#foto.descarga{background:linear-gradient(90deg,#1b493f var(--recibido),var(--tint) var(--recibido))}
+#foto.descarga:before{display:none}
+#visor.descarga .en-curso{color:var(--bright);border-color:#357866;background:#10241fee}
+#estadoFoto.alerta{color:var(--amber)}
+.visor{grid-area:visor;overflow:hidden;display:flex;flex-direction:column}
+.cabecera-foto{padding:12px 14px 12px var(--pad);min-height:60px}
+.cabecera-foto time{font-size:12px;color:var(--sub);border-left:1px solid #38383e;margin-left:4px;padding-left:14px;white-space:nowrap}
+.herramientas{gap:3px}
+#ficha{font:550 15px var(--mono);letter-spacing:-.12em;padding-right:2px}
+.pantalla{
+  flex:auto;position:relative;display:grid;place-items:center;isolation:isolate;background:#040405;
+  border-block:1px solid #29292c;overflow:hidden;min-height:260px
+}
+#ampliar,#imagen{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;cursor:zoom-in}
+.pantalla::before,.pantalla::after{content:"";position:absolute;pointer-events:none;inset:17px;z-index:1;opacity:.65;
+  background:linear-gradient(to right,#9b9b9f 14px,transparent 14px calc(100% - 14px),#9b9b9f 0) top/100% 1.5px no-repeat,
+             linear-gradient(to right,#9b9b9f 14px,transparent 14px calc(100% - 14px),#9b9b9f 0) bottom/100% 1.5px no-repeat}
+.pantalla::after{background:linear-gradient(#9b9b9f 14px,transparent 14px calc(100% - 14px),#9b9b9f 0) left/1.5px 100% no-repeat,
+             linear-gradient(#9b9b9f 14px,transparent 14px calc(100% - 14px),#9b9b9f 0) right/1.5px 100% no-repeat}
+#espera{position:absolute;inset:0;background:radial-gradient(#252528 1px,transparent 1px) center/17px 17px;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;color:var(--sub);font-size:14px}
+#espera svg{width:44px;height:44px;stroke-width:1.2}
+.en-curso{display:none;position:absolute;bottom:24px;z-index:2;max-width:94%;font-size:13px;color:white;border-radius:20px;border:1px solid #414145;background:#18181bee;padding:8px 16px;text-align:center}
+.visor[aria-busy=true] .en-curso{display:block}
+.pie-foto{min-height:76px;justify-content:space-between;padding:15px var(--pad);gap:12px}
+.pie-foto dt{font-size:12px;color:var(--sub);margin-bottom:4px;white-space:nowrap}
+.pie-foto dd{font-size:13px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+#nombreFoto{font-weight:550}
+#nombreFoto.alerta{color:var(--amber)}
+#sinFoto{color:var(--sub);font-size:13px}
+.galeria{margin-top:24px}
+.galeria h2{font-size:17px}
+.galeria .grupo{gap:4px}
+#posicion{color:var(--sub);font-size:12px;margin-right:6px}
+#miniaturas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:12px}
+.mini{position:relative;display:flex;flex-direction:column;gap:8px;color:var(--sub);border-radius:10px;text-align:left;min-width:0}
+.mini img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:10px;border:1px solid #353539;background:#050505}
+.mini:hover img{border-color:#8f8f97}
+.mini[aria-pressed=true] img{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent);border-color:transparent}
+.mini[aria-pressed=true] time{color:var(--accent)}
+.mini .fila{width:100%;padding:0 2px;gap:4px}
+.mini time{font-size:12px}
+.puntos{display:flex;gap:3px}
+.puntos i{width:5px;height:5px;border-radius:50%;background:#434348}
+.puntos i.rojo{background:#ff5e63}
+.puntos i.amarillo{background:#ffcd4d}
+.cambio{color:var(--amber);font-size:11px}
+dialog{background:var(--surface);color:var(--text);border:1px solid #39393e;border-radius:18px;width:min(380px,92vw);padding:21px 24px 14px;box-shadow:0 20px 90px #0009}
+dialog::backdrop{background:#0009;backdrop-filter:blur(5px)}
+dialog .fila{margin-bottom:14px}
+.atajo{font-size:14px;border-top:1px solid var(--border);padding:13px 0}
+kbd{display:inline-grid;place-items:center;height:23px;min-width:22px;padding:0 5px;font-size:12px;background:#242428;border-radius:5px;border:1px solid #424247;color:#dedee3}
+@media(min-width:1001px) and (max-height:850px){
+ :root{--pad:18px;--gap:16px}
+ header .marco{height:61px}main.marco{margin-block:21px}
+ .luz{height:78px;gap:10px}#lamparas{margin:15px 0 13px}.luz[aria-pressed=true]:after{bottom:4px}
+ .modos{margin:14px 0;gap:7px}.opcion{min-height:55px;padding:7px 14px}
+ .pie-foto{min-height:65px;padding-block:11px}.cabecera-foto{min-height:53px;padding-block:9px}
+ .galeria{margin-top:16px}#miniaturas{margin-top:10px}
+}
+@media(max-width:1140px){
+ :root{--gutter:24px;--gap:16px;--pad:17px}
+ .panel{grid-template-columns:minmax(0,1fr) minmax(438px,46%)}
+ .acciones{gap:6px}.accion{gap:5px;font-size:12px}
+ .pie-foto{gap:8px}.pie-foto dd{font-size:12px}
+ #miniaturas{gap:11px}.puntos{gap:2px}.puntos i{width:4px;height:4px}
+}
+@media(max-width:1000px){
+ .panel{grid-template-columns:minmax(0,1fr) 403px}
+ #lamparas{gap:5px;margin:15px 0 12px}.luz{height:74px;gap:9px;border-radius:9px}
+ .luz[aria-pressed=true]:after{bottom:3px}
+ .pie-foto{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+ .acciones{display:flex;gap:5px}.acciones button{flex:auto}.acciones svg{display:none}
+ .modos{margin:14px 0;gap:6px}.opcion{min-height:55px;padding:7px 12px}
+ .cabecera-foto{padding:10px 10px 10px 15px;min-height:53px;gap:0}
+ .cabecera-foto time{font-size:11px;margin:0;padding-left:9px}
+ #miniaturas{gap:10px}
+ .dispositivos{gap:16px}.cabecera-foto time{letter-spacing:-.05em}
+}
+@media(min-width:836px){
+ .mini{flex-direction:row;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border);padding:8px;border-radius:13px}
+ .mini:hover{background:#1a1a1d;border-color:#535359}
+ .mini img,.mini[aria-pressed=true] img{width:auto;height:74px;border:0;border-radius:7px;box-shadow:none}
+ .mini[aria-pressed=true]{background:#10231f;border-color:var(--accent)}
+ .mini .fila{width:auto;flex-direction:column;align-items:flex-start;gap:4px;padding:0}
+ .mini time{font-size:14px;line-height:1.2;color:#f5f5f6}
+ .mini .tipo{font-size:12px}
+ .mini .puntos{gap:4px;height:10px;align-items:center;margin-top:2px}
+ .mini .puntos i{width:6px;height:6px}
+ .mini .cambio{height:12px;line-height:12px}
+}
+@media(min-width:836px) and (max-width:1070px),(min-width:836px) and (max-height:850px){
+ .mini{gap:12px;padding:6px;border-radius:11px}
+ .mini img,.mini[aria-pressed=true] img{height:60px}
+ .mini .fila{gap:3px}
+ .mini .puntos{margin-top:1px;gap:3px}
+ .mini time{font-size:13px}
+}
+@media(min-width:1001px) and (max-height:780px){
+ header .marco{height:56px}main.marco{margin-block:16px}
+ .galeria{margin-top:12px}#miniaturas{margin-top:6px}
+}
+@media(max-width:835px){
+ :root{--gutter:16px;--gap:14px;--pad:16px}
+ .marco{max-width:640px}main.marco{margin-block:17px 28px}header .marco{height:60px}
+ .panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"luces" "camara" "visor"}
+ h1{display:none}
+ .acciones{display:grid;gap:7px}.acciones svg{display:block}
+ .pie-foto{display:flex;gap:7px}.cambio{font-size:0}.cambio:after{content:"!";font-size:12px}.pantalla{aspect-ratio:4/3;min-height:0}
+ .modos{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .opcion{flex-direction:column;justify-content:center;gap:4px;align-items:flex-start;padding:10px}
+ .opcion input{position:absolute;top:11px;right:10px;width:14px;height:14px}
+ .opcion svg{width:20px;height:20px}.opcion small{font-size:11px}.opcion b{font-size:13px}
+ .duracion{margin:0;font-size:11px}#foto kbd{display:none}
+ .mini .tipo{display:none}
+ .galeria{margin-top:16px}
+}
+@media(max-width:550px){
+ :root{--gutter:12px;--pad:14px}
+ .marca{gap:6px;font-size:20px}#logo{width:27px;height:27px}
+ h2{font-size:16px}.titulo{gap:8px}.titulo>svg{width:18px;height:18px}
+ .dispositivos{font-size:11px;gap:12px}.estado{gap:6px}.estado:before{width:6px;height:6px}
+ #teclas{width:31px;height:30px}#count{font-size:12px}
+ #lamparas{gap:4px}.luz{height:65px;gap:9px}.luz i{width:19px}.luz b{font-size:13px}
+ .acciones{display:flex;gap:5px}.acciones svg{display:none}.acciones button{font-size:12px;padding-inline:4px}
+ .pie-foto{display:grid;gap:9px 4px}
+ .modos{gap:5px}.opcion{padding:9px 7px}.opcion b{font-size:12px}.opcion small{line-height:1.45;font-size:10.5px}.opcion .extra{display:none}
+ #miniaturas{gap:13px 10px}.puntos{display:none}.mini .fila{justify-content:center}.mini time{font-size:11px}
+ .cabecera-foto time{border:0;padding:0}
+}
+@media(max-width:390px){
+ :root{--gutter:9px;--pad:12px}
+ .dispositivos{gap:9px}#teclas{display:none}.herramientas{gap:0}.herramientas .icono{width:27px}
+ .acciones button{font-size:11px}.opcion b{font-size:11px}.opcion small{font-size:10px}
+ .luz i{width:16px}.opcion input{right:6px}#lamparas{gap:3px}
+ .pie-foto dd{font-size:12px}.opcion{padding-inline:5px}.pie-foto #nombreFoto{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="simbolos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.4h8"/></symbol>
+ <symbol id="i-visor" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><circle cx="12" cy="12" r="4"/></symbol>
+ <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M15 4h5v5m0-5-6 6M9 20H4v-5m0 5 6-6"/></symbol>
+ <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol>
+ <symbol id="i-encender" viewBox="0 0 24 24"><path d="M12 2v10M6.3 5.9a9 9 0 1 0 11.4 0"/></symbol>
+ <symbol id="i-apagar" viewBox="0 0 24 24"><path d="M12 2v6M5.4 6.7a9 9 0 0 0 12.2 13.1m2.7-3.5a9 9 0 0 0-2.7-10.4M3 3l18 18"/></symbol>
+ <symbol id="i-camara" viewBox="0 0 24 24"><path d="M7 6l1.8-2.7h6.4L17 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.5" r="4"/></symbol>
+ <symbol id="i-flecha" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<header>
+ <div class="marco fila">
+  <div class="grupo">
+   <div class="marca">
+    <svg id="logo" viewBox="0 0 40 40" aria-hidden="true">
+     <path id="aspa" d="M18 1h5l-5.2 12H13Z"/>
+     <use href="#aspa" transform="rotate(45 20 20)"/><use href="#aspa" transform="rotate(90 20 20)"/>
+     <use href="#aspa" transform="rotate(135 20 20)"/><use href="#aspa" transform="rotate(180 20 20)"/>
+     <use href="#aspa" transform="rotate(225 20 20)"/><use href="#aspa" transform="rotate(270 20 20)"/>
+     <use href="#aspa" transform="rotate(315 20 20)"/>
+    </svg>
+   </div>
+   <h1>Panel de captura</h1>
+  </div>
+  <div class="grupo dispositivos">
+   <span class="estado" id="usb" role="status">Arduino UNO</span>
+   <span class="estado" id="camEstado" role="status">ESP32-CAM</span>
+   <button class="icono" id="teclas" aria-label="Atajos de teclado" title="Atajos de teclado (?)" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-teclado"/></svg></button>
+  </div>
+ </div>
+</header>
+<main class="marco">
+ <p id="conexion" role="status"></p>
+ <div class="panel">
+  <section class="caja luces" aria-labelledby="tituloLuces">
+   <div class="fila">
+    <h2 id="tituloLuces" class="titulo"><svg aria-hidden="true"><use href="#i-sol"/></svg>Iluminación</h2>
+    <span id="count" aria-live="polite">Sin lectura</span>
+   </div>
+   <div id="lamparas" role="group" aria-label="Control de los ocho LED"></div>
+   <div class="acciones">
+    <button class="accion" id="probar" disabled title="Probar los LED del 1 al 8">
+     <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.9l12.1 7.5a1 1 0 0 1 0 1.8L7.5 20.4a1 1 0 0 1-1.5-.9z"/></svg>
+     <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+     <span id="textoPrueba">Probar 1 → 8</span>
+    </button>
+    <button class="accion" id="todos" disabled><svg aria-hidden="true"><use href="#i-encender"/></svg>Prender todos</button>
+    <button class="accion" id="cero" disabled title="Apagar todos (0)" aria-keyshortcuts="0"><svg aria-hidden="true"><use href="#i-apagar"/></svg>Apagar todos</button>
+   </div>
+   <p class="aviso" id="nota" role="alert"></p>
+  </section>
+
+  <section class="caja camara" aria-labelledby="tituloCamara">
+   <div class="fila">
+    <h2 class="titulo" id="tituloCamara"><svg aria-hidden="true"><use href="#i-camara"/></svg>Cámara</h2>
+    <span class="sensor mono" id="sensor">GC2145</span>
+   </div>
+   <div class="modos" id="modo" role="radiogroup" aria-label="Modo de captura">
+    <label class="opcion" title="Color con exposición automática y encuadre recortado">
+     <input id="color" type="radio" name="modo" value="color">
+     <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.5">
+      <circle cx="12" cy="8" r="5.6" stroke="#ff7c82" fill="#ff7c8222"/><circle cx="7.6" cy="15.4" r="5.6" stroke="#6ebaff" fill="#6ebaff22"/><circle cx="16.4" cy="15.4" r="5.6" stroke="#7adea8" fill="#7adea822"/>
+     </svg>
+     <span><b>Color rápido</b><small>320 × 240<span class="extra"> · JPEG · Recorte</span></small></span>
+     <span class="duracion mono">≈ 4 s</span>
+    </label>
+    <label class="opcion" title="Sensor completo en gris con exposición automática">
+     <input id="bayer" type="radio" name="modo" value="bayer">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18" stroke-width="1.2"/><path d="M4 9h5v6H4zm5-5h6v5H9zm6 5h5v6h-5zm-6 6h6v5H9z" stroke="none" fill="currentColor" opacity=".6"/></svg>
+     <span><b>Bayer auto</b><small>1600 × 1200<span class="extra"> · PNG · Sensor completo</span></small></span>
+     <span class="duracion mono">≈ 28 s</span>
+    </label>
+    <label class="opcion" title="Bayer de 1600 × 1200 a 25 ms y ganancia 85. Toma en unos 1,5 s y archivo en unos 24 s.">
+     <input id="fijo" type="radio" name="modo" value="fijo" checked>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 2v4m-3-4h6m3.1 6.7 1.8-1.8M12 9.5V14l2.5 1.7"/></svg>
+     <span><b>Bayer 25 ms</b><small>1600 × 1200<span class="extra"> · PNG · Ganancia 85</span></small></span>
+     <span class="duracion mono">≈ 1,5 s · toma</span>
+    </label>
+   </div>
+   <button class="accion" id="foto" aria-keyshortcuts="C" disabled>
+    <svg aria-hidden="true"><use href="#i-camara"/></svg><span id="textoFoto">Sacar foto</span><kbd aria-hidden="true">C</kbd>
+   </button>
+   <p id="estadoFoto" class="aviso" role="status"></p>
+  </section>
+
+  <section class="caja visor" id="visor" aria-busy="false" aria-labelledby="tituloVisor">
+   <div class="fila cabecera-foto">
+    <div class="grupo">
+     <h2 class="titulo" id="tituloVisor"><svg aria-hidden="true"><use href="#i-visor"/></svg>Visor</h2>
+     <time id="horaFoto" hidden></time>
+    </div>
+    <div class="grupo herramientas" id="herramientas" hidden>
+     <a class="icono" id="ficha" target="_blank" rel="noopener" title="Ver datos de la foto (JSON)" aria-label="Ver datos de la foto en JSON">{ }</a>
+     <a class="icono" id="descarga" download title="Descargar foto" aria-label="Descargar foto"><svg aria-hidden="true"><use href="#i-descargar"/></svg></a>
+     <a class="icono" id="original" target="_blank" rel="noopener" title="Abrir original" aria-label="Abrir original en otra pestaña"><svg aria-hidden="true"><use href="#i-abrir"/></svg></a>
+    </div>
+   </div>
+   <figure class="pantalla">
+    <div id="espera"><svg aria-hidden="true"><use href="#i-visor"/></svg><span id="textoEspera">Acá vas a ver tu primera foto</span></div>
+    <a id="ampliar" hidden target="_blank" rel="noopener" title="Abrir foto original"><img id="imagen" alt=""></a>
+    <span id="etapa" class="en-curso" role="status">Mantené los LED como están durante la toma.</span>
+   </figure>
+   <dl class="pie-foto" id="datosFoto" hidden>
+    <div><dt>LED en la foto</dt><dd id="nombreFoto"></dd></div>
+    <div><dt>Resolución</dt><dd id="tamanoFoto"></dd></div>
+    <div><dt>Exposición</dt><dd id="exposicion"></dd></div>
+    <div><dt>Brillo medio</dt><dd id="brillo"></dd></div>
+   </dl>
+   <div class="pie-foto" id="sinFoto">Sin foto seleccionada</div>
+  </section>
+ </div>
+
+ <section class="galeria" id="galeria" aria-labelledby="tituloRecientes" hidden>
+  <div class="fila">
+   <h2 id="tituloRecientes">Capturas recientes</h2>
+   <div class="grupo">
+    <span id="posicion" class="mono"></span>
+    <button class="icono" id="anterior" title="Foto más reciente (←)" aria-label="Foto más reciente" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-flecha"/></svg></button>
+    <button class="icono" id="siguiente" title="Foto más antigua (→)" aria-label="Foto más antigua" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+   </div>
+  </div>
+  <div id="miniaturas"></div>
+ </section>
+</main>
+<dialog id="ayuda" aria-labelledby="tituloAyuda">
+ <div class="fila">
+  <h2 id="tituloAyuda">Atajos de teclado</h2>
+  <button class="icono" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ </div>
+ <dl>
+  <div class="atajo"><dt>Prender o apagar un LED</dt><dd><kbd>1</kbd> – <kbd>8</kbd></dd></div>
+  <div class="atajo"><dt>Apagar todos</dt><dd><kbd>0</kbd></dd></div>
+  <div class="atajo"><dt>Sacar foto</dt><dd><kbd>C</kbd></dd></div>
+  <div class="atajo"><dt>Recorrer las fotos</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+  <div class="atajo"><dt>Ver atajos</dt><dd><kbd>?</kbd></dd></div>
+  <div class="atajo"><dt>Cerrar esta ventana</dt><dd><kbd>Esc</kbd></dd></div>
+ </dl>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const botones=[], modos=['color','bayer','fijo'].map($);
+let conectado=false, cola=Promise.resolve(), tick=0, prueba=null;
+let disparando=false, otraToma=false, existeUSB=false, recientes=[], seleccion=null;
+let avisoId,versionGaleria=0,falloCamara=false;
+let preparando=false,preparada=false,fase='',porcentaje=0,demora=0,ultimoContacto=0;
+let soporteRapido=false, esperarReintento=false;
+const segundos=ms=>(ms/1000).toFixed(2).replace('.',',');
+
+function indicar(id,estado,ok,ocupado=false){
+ const nodo=$(id);
+ const descripcion=nodo.textContent+' · '+estado;
+ if(nodo.title!==descripcion){
+   nodo.title=descripcion;
+   nodo.setAttribute('aria-label',descripcion);
+ }
+ nodo.classList.toggle('ok',ok);
+ nodo.classList.toggle('busy',ocupado);
+}
+
+function controlesCamara(){
+ const ocupada=disparando||otraToma||preparando;
+ const descarga=ocupada&&fase==='descargando';
+ const inicio=preparando||fase==='preparando'||fase==='liberando';
+ const fija=$('fijo').checked&&soporteRapido;
+ const pendiente=fija&&!preparada&&existeUSB;
+ $('probar').disabled=!conectado||ocupada;
+ $('sensor').textContent=fija&&preparada&&!ocupada?'GC2145 · Lista':'GC2145';
+ $('foto').disabled=!existeUSB||ocupada||!!prueba;
+ for(const modo of modos)modo.disabled=ocupada;
+ const texto=descarga?'Descargando · '+porcentaje+' %':inicio?'Preparando…':ocupada?'Capturando…':
+   pendiente?'Preparar cámara':'Sacar foto';
+ $('textoFoto').textContent=texto;
+ $('foto').classList.toggle('ocupada',ocupada);
+ $('foto').classList.toggle('descarga',descarga);
+ $('foto').style.setProperty('--recibido',porcentaje+'%');
+ $('etapa').textContent=descarga?'Capturada en '+segundos(demora)+' s · Ya podés cambiar los LED':
+   'Mantené los LED como están durante la toma.';
+ $('visor').classList.toggle('descarga',descarga);
+ const estado=ocupada?texto:!existeUSB?'Sin conexión USB':falloCamara?'Falló la última captura':
+   preparada?'Lista · Bayer 25 ms':'USB detectado';
+ indicar('camEstado',estado,existeUSB&&!falloCamara,ocupada);
+ $('visor').setAttribute('aria-busy',String(ocupada&&!inicio));
+}
+async function preparar(fija=true){
+ if(!soporteRapido||!existeUSB||preparando||disparando||otraToma)return;
+ preparando=true;esperarReintento=false;controlesCamara();avisoFoto('');
+ try{
+   const r=await fetch('/preparar',{method:'POST',headers:{'X-LED':'8'},body:fija?'fijo':'auto',signal:AbortSignal.timeout(25000)});
+   const datos=await r.json();
+   if(r.status===409)return;
+   if(!r.ok||!!datos.preparada!==fija)throw Error(datos.error||'No se pudo preparar la cámara.');
+   preparada=fija;ultimoContacto=Date.now();falloCamara=false;
+   if(fija)avisoFoto('Lista para disparar. El archivo tarda unos 24 s.');
+ }catch(e){
+   preparada=false;falloCamara=esperarReintento=true;
+   avisoFoto('No se pudo preparar la cámara. Revisá el USB y pulsá Preparar cámara.','error');
+ }finally{
+   preparando=false;fase='';controlesCamara();
+ }
+}
+for(const m of modos)m.addEventListener('change',()=>{
+ if(!m.checked)return;
+ esperarReintento=false;avisoFoto('');
+ if(m.id==='fijo'||preparada)preparar(m.id==='fijo');
+});
+function etiqueta(f){
+ if(f.cambio)return 'Cambió el estado del Arduino durante la toma';
+ if(!Array.isArray(f.leds))return 'Sin lectura del UNO';
+ return f.leds.length?'LED '+f.leds.join(', '):'Todos apagados';
+}
+function hora(f){return new Date(f.inicio).toLocaleTimeString('es-AR',{hour12:false})}
+function fecha(f){return new Date(f.inicio).toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'numeric'})}
+function decimal(n){return Number(n).toLocaleString('es-AR',{maximumFractionDigits:2})}
+function urlFoto(nombre){return '/tomas/'+encodeURIComponent(nombre)}
+
+function mostrarFoto(f){
+ if(!f)return;
+ seleccion=f.imagen;
+ const url=urlFoto(f.imagen), posicion=recientes.indexOf(f);
+ $('imagen').alt='Captura de la ESP32-CAM · '+etiqueta(f);
+ $('imagen').src=url;
+ $('ampliar').href=$('descarga').href=$('original').href=url;
+ $('descarga').download=f.imagen;
+ $('ficha').href=urlFoto(f.datos);
+ $('espera').hidden=$('sinFoto').hidden=true;
+ $('datosFoto').hidden=$('ampliar').hidden=$('herramientas').hidden=$('horaFoto').hidden=false;
+ $('horaFoto').dateTime=f.inicio;
+ $('horaFoto').textContent=hora(f)+' · '+(f.modo==='color'?'JPEG':'Bayer');
+ $('horaFoto').title=fecha(f)+' · '+f.imagen;
+ $('nombreFoto').textContent=f.cambio?'Hubo cambios':!Array.isArray(f.leds)?'Sin lectura':f.leds.length?f.leds.join(', '):'Apagados';
+ $('nombreFoto').title=etiqueta(f);
+ $('nombreFoto').classList.toggle('alerta',!!f.cambio||!Array.isArray(f.leds));
+ $('tamanoFoto').textContent=f.ancho+' × '+f.alto;
+ const exp=f.exposicion_us!=null?'≈ '+decimal(f.exposicion_us/1000)+' ms':'Auto';
+ $('exposicion').textContent=exp;
+ $('brillo').textContent=f.brillo==null?'—':decimal(f.brillo)+' / 255';
+ for(const b of $('miniaturas').children)b.setAttribute('aria-pressed',String(b.dataset.nombre===seleccion));
+ $('posicion').textContent=(posicion+1)+' / '+recientes.length;
+ $('anterior').disabled=posicion<=0;
+ $('siguiente').disabled=posicion>=recientes.length-1;
+}
+$('imagen').onerror=()=>{
+ $('ampliar').hidden=true;
+ $('textoEspera').textContent='No se pudo abrir la foto.';
+ $('espera').hidden=false;
+};
+function navegar(paso){
+ const i=recientes.findIndex(f=>f.imagen===seleccion);
+ if(i>=0)mostrarFoto(recientes[i+paso]);
+}
+$('anterior').onclick=()=>navegar(-1);
+$('siguiente').onclick=()=>navegar(1);
+
+function galeria(lista){
+ versionGaleria++;
+ recientes=lista.slice(0,8);
+ const tira=$('miniaturas');tira.replaceChildren();
+ $('galeria').hidden=!recientes.length;
+ for(const f of recientes){
+   const b=document.createElement('button'),img=document.createElement('img');
+   b.className='mini';b.dataset.nombre=f.imagen;
+   b.title=fecha(f)+' · '+hora(f)+' · '+etiqueta(f);
+   b.setAttribute('aria-label',b.title);
+   img.alt='';img.src=urlFoto(f.imagen);
+   const pie=document.createElement('span'),reloj=document.createElement('time'),luces=document.createElement('span');
+   pie.className='fila';reloj.dateTime=f.inicio;reloj.textContent=hora(f);
+   const tipo=document.createElement('span');tipo.className='tipo';
+   tipo.textContent=({color:'Color rápido',bayer:'Bayer auto',fijo:'Bayer 25 ms'})[f.modo];
+   if(Array.isArray(f.leds)&&!f.cambio){
+     luces.className='puntos';
+     for(let i=1;i<=8;i++){
+       const punto=document.createElement('i');
+       if(f.leds.includes(i))punto.className=i<=5?'rojo':'amarillo';
+       luces.append(punto);
+     }
+   }else{
+     luces.className='cambio';luces.textContent=f.cambio?'LED variables':'Sin datos';
+   }
+   pie.append(reloj,tipo,luces);b.append(img,pie);
+   b.onclick=()=>mostrarFoto(f);tira.append(b);
+ }
+ mostrarFoto(recientes[0]);
+}
+async function historial(){
+ const version=versionGaleria;
+ try{
+   const r=await fetch('/fotos',{cache:'no-store'});
+   if(!r.ok)return;
+   const fotos=await r.json();
+   if(version===versionGaleria&&Array.isArray(fotos)&&!disparando&&(!seleccion||fotos[0]?.imagen!==recientes[0]?.imagen)){
+     if(falloCamara&&fotos.length&&seleccion){falloCamara=false;avisoFoto('');controlesCamara()}
+     galeria(fotos);
+   }
+ }catch{ /* La cámara sigue disponible aunque no se pueda leer el historial. */ }
+}
+function avisoFoto(texto,tipo=''){
+ clearTimeout(avisoId);
+ const aviso=$('estadoFoto');
+ aviso.className='aviso '+tipo;
+ aviso.textContent=texto;
+ if(!tipo&&texto)avisoId=setTimeout(()=>{aviso.textContent=''},3500);
+}
+async function capturar(){
+ if(disparando||otraToma||preparando||prueba||!existeUSB)return;
+ if(soporteRapido&&$('fijo').checked&&!preparada)return preparar();
+ fase='capturando';porcentaje=0;demora=0;
+ const modo=modos.find(m=>m.checked).value;
+ disparando=true;controlesCamara();avisoFoto('');
+ try{
+   await cola;
+   const r=await fetch('/foto',{method:'POST',headers:{'X-LED':'8'},body:modo,signal:AbortSignal.timeout(90000)});
+   const datos=await r.json();
+   if(!r.ok||!datos.imagen){
+     if(r.status===502)falloCamara=true;
+     if(datos.error?.startsWith('No respondió CamaraUSB')){
+       throw Error('La Mac detecta el USB, pero la cámara no responde. Pulsá RST en la ESP32-CAM, esperá unos segundos y probá de nuevo.');
+     }
+     throw Error(datos.error||'No llegó la foto.');
+   }
+   falloCamara=false;
+   if(datos.confirmacion_ms){ultimoContacto=Date.now();preparada=true}
+   galeria([datos,...recientes.filter(x=>x.imagen!==datos.imagen)]);
+   if(datos.cambio)avisoFoto('Cambió el estado del Arduino. Repetí la foto para comparar.','alerta');
+   else if(datos.confirmacion_ms)avisoFoto('Toma en '+segundos(datos.confirmacion_ms)+' s · Guardada en '+segundos(datos.total_ms)+' s.');
+   else avisoFoto('Foto guardada en esta Mac.');
+ }catch(e){
+   avisoFoto(e.name==='TimeoutError'?'La cámara tardó demasiado. Revisá el cable USB.':e.name==='TypeError'?'No hay conexión con el panel. Abrí Control 8 LED.command.':e.message,'error');
+ }finally{
+   if(falloCamara&&soporteRapido&&modo==='fijo'){esperarReintento=true;preparada=false}
+   disparando=false;otraToma=false;fase='';controlesCamara();
+ }
+}
+$('foto').onclick=capturar;
+
+for(let i=0;i<8;i++){
+ const b=document.createElement('button'),numero=String(i+1);
+ b.className='luz';b.disabled=true;
+ b.title='LED '+numero+(i<5?' rojo':' amarillo')+' · D'+(i+2)+' · Tecla '+numero;
+ b.setAttribute('aria-label','LED '+numero+(i<5?' rojo':' amarillo'));
+ b.setAttribute('aria-pressed','false');b.setAttribute('aria-keyshortcuts',numero);
+ b.innerHTML='<i aria-hidden="true"></i><b>'+numero+'</b>';
+ b.addEventListener('click',()=>enviar(numero));
+ $('lamparas').append(b);botones.push(b);
+}
+
+function mostrar(e){
+ conectado=!!e.conectado;
+ if(e.camara){
+   const nuevaExterna=otraToma&&!e.camara.ocupada&&!disparando;
+   if(!e.camara.usb&&falloCamara){falloCamara=false;avisoFoto('')}
+   if(!e.camara.usb){esperarReintento=false;preparada=false}
+   existeUSB=!!e.camara.usb;
+   soporteRapido='preparada' in e.camara;
+   if(!preparando){
+     otraToma=!!e.camara.ocupada;
+     preparada=!!e.camara.preparada;
+     fase=e.camara.fase||'';
+     porcentaje=e.camara.porcentaje||0;demora=e.camara.confirmacion_ms||0;
+   }
+   if(soporteRapido&&$('fijo').checked&&existeUSB&&!disparando&&!otraToma&&
+      !preparando&&!esperarReintento&&!document.hidden){
+     if(!preparada)preparar();
+     else if(Date.now()-ultimoContacto>20000){
+       ultimoContacto=Date.now();
+       fetch('/preparar',{method:'POST',headers:{'X-LED':'8'},body:'fijo',signal:AbortSignal.timeout(6000)}).catch(()=>{});
+     }
+   }
+   if(nuevaExterna)historial();
+ }
+ indicar('usb',e.aviso,conectado);
+ const aviso=(!conectado?e.aviso:'')+(!existeUSB&&!e.sinServidor?(conectado?'':' · ')+'Conectá la ESP32-CAM por USB.':'');
+ if($('conexion').textContent!==aviso)$('conexion').textContent=aviso;
+ let suma=0;
+ botones.forEach((b,i)=>{
+   const enc=conectado&&!!(e.mascara&(1<<i));suma+=Number(enc);
+   b.disabled=!conectado;b.setAttribute('aria-pressed',String(enc));
+ });
+ $('cero').disabled=$('todos').disabled=!conectado;
+ if(!conectado&&prueba)cancelar();
+ controlesCamara();
+ const cuenta=conectado?suma+' de 8 '+(suma===1?'encendido':'encendidos'):'Sin lectura';
+ if($('count').textContent!==cuenta)$('count').textContent=cuenta;
+ $('count').classList.toggle('encendido',suma>0);
+}
+async function pedir(orden){
+ const sec=++tick;
+ try{
+   const r=await fetch(orden?'/accion':'/estado',{...(orden?{method:'POST',headers:{'X-LED':'8'},body:orden}:{}),cache:'no-store',signal:AbortSignal.timeout(3800)});
+   const datos=await r.json();
+   if(!r.ok||!datos.aviso)throw Error('Sin confirmación');
+   if(sec===tick)mostrar(datos);
+   if(orden)$('nota').textContent='';
+ }catch{
+   if(sec===tick)mostrar({camara:{},sinServidor:true,aviso:'Revisá el USB o abrí Control 8 LED.command.'});
+   if(orden)$('nota').textContent='El UNO no confirmó el cambio. Revisá el estado antes de repetir.';
+ }
+}
+function cancelar(){
+ prueba=null;
+ $('textoPrueba').textContent='Probar 1 → 8';
+ $('probar').classList.toggle('activo',false);
+ $('probar').title='Probar los LED del 1 al 8';
+ controlesCamara();
+}
+function enviar(orden){
+ if(!conectado)return;
+ const enPrueba=prueba!==null;
+ cancelar();
+ if(enPrueba&&orden!=='0')cola=cola.then(()=>conectado&&pedir('0'));
+ cola=cola.then(()=>conectado&&pedir(orden));
+}
+$('probar').onclick=async()=>{
+ if(!conectado)return;
+ if(prueba!==null){enviar('0');return}
+ if(disparando||otraToma)return;
+ const id=prueba={};controlesCamara();
+ $('probar').classList.toggle('activo',true);
+ $('probar').title='Detener la prueba y apagar todos';
+ const paso=orden=>cola=cola.then(()=>prueba===id&&conectado&&pedir(orden));
+ for(let i=1;i<=8;i++){
+   if(prueba!==id)return;
+   $('textoPrueba').textContent='Detener '+i+'/8';
+   await paso('0');
+   await paso(String(i));
+   if(prueba!==id)return;
+   await new Promise(fin=>setTimeout(fin,900));
+ }
+ if(prueba===id)enviar('0');
+};
+$('todos').onclick=()=>enviar('a');
+$('cero').onclick=()=>enviar('0');
+$('teclas').onclick=()=>$('ayuda').showModal();
+$('cerrar').onclick=()=>$('ayuda').close();
+$('ayuda').onclick=e=>{if(e.target===$('ayuda'))$('ayuda').close()};
+document.addEventListener('keydown',e=>{
+ if($('ayuda').open||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ if(/^[0-8]$/.test(e.key)){e.preventDefault();enviar(e.key)}
+ else if(e.key.toLowerCase()==='c'){e.preventDefault();capturar()}
+ else if(e.key==='?'){e.preventDefault();$('ayuda').showModal()}
+ else if(e.target?.type!=='radio'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();navegar(e.key==='ArrowLeft'?-1:1);
+ }
+});
+async function refrescar(){cola=cola.then(()=>pedir());await cola;setTimeout(refrescar,(disparando||otraToma)?(fase==='descargando'?300:75):650)}
+historial();
+refrescar();
+</script>
+</body>
+</html>

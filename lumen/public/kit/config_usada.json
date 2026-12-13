@@ -1,0 +1,66 @@
+{
+  "polaridades": [
+    "H",
+    "V"
+  ],
+  "posiciones": [
+    [
+      2,
+      -1
+    ],
+    [
+      3,
+      -1
+    ],
+    [
+      4,
+      -1
+    ],
+    [
+      5,
+      -1
+    ],
+    [
+      6,
+      -1
+    ],
+    [
+      7,
+      -1
+    ],
+    [
+      8,
+      -1
+    ],
+    [
+      9,
+      -1
+    ]
+  ],
+  "cantidad_filtros": 20,
+  "camara": "ESP32-CAM GC2145 USB",
+  "canal": "Bayer 8",
+  "resolucion": [
+    1600,
+    1200
+  ],
+  "exposicion_us_estimada": 25038.75,
+  "ganancia": 85,
+  "lente_original": false,
+  "registros": {
+    "ANCHO": 1600,
+    "MHZ": 20,
+    "FMT": 23,
+    "SUB": 17,
+    "EXP": 110,
+    "G": 85,
+    "PRE": 32,
+    "POST": 64,
+    "AEC": 0,
+    "AWB": 0,
+    "R": 64,
+    "V": 88,
+    "B": 160
+  },
+  "orden": "Impares H V / pares V H"
+}

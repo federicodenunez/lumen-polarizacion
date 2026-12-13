@@ -1,0 +1,31 @@
+<div class="lead"><div><small class="tag">PROTOCOLO &nbsp; / &nbsp; 01 — 13</small><h2>¿Podemos leer la polarización sin lente?</h2><p>Encendemos una luz, giramos una lámina y medimos qué cambia en el sensor.</p></div><a class="accion mint" href="/slides" target="_blank" rel="noopener">Ver presentación ↗</a></div>
+<figure class="caja lab">
+<div class="fila"><div class="grupo"><span class="tag">MONTAJE</span><span class="mono">LED 3</span></div><div class="toggle"><button data-g="H" aria-pressed="true">Horizontal</button><button data-g="V" aria-pressed="false">Vertical</button></div></div>
+<svg viewBox="0 0 940 285" id="bench" aria-label="La luz del LED pasa por el polarizador y el filtro y deja un patrón en el sensor sin lente" role="img">
+ <defs>
+  <linearGradient id="beam"><stop stop-color="#ff5145" stop-opacity=".7"/><stop offset="1" stop-color="#ffb956" stop-opacity=".07"/></linearGradient>
+  <radialGradient id="bulb"><stop stop-color="#fff"/><stop offset=".25" stop-color="#ff9995"/><stop offset=".72" stop-color="#ff4138"/><stop offset="1" stop-color="#812d23"/></radialGradient>
+  <linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#96ffe0" stop-opacity=".38"/><stop offset="1" stop-color="#112825" stop-opacity=".28"/></linearGradient>
+  <pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 3H8" stroke="#a7ffe3" stroke-width="2"/></pattern>
+  <pattern id="mesh" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 0H11V11" stroke="#648392" stroke-width="1"/></pattern>
+ </defs>
+ <g transform="translate(82 53) skewY(-21)" stroke="#757581"><rect width="54" height="165" x="-24" y="-12" rx="8" fill="#252628"/><g id="sources"></g></g>
+ <path d="M85 94L285 67V200Z M285 67L496 78V181L285 200Z M496 78L686 57V209L496 181Z" fill="url(#beam)" stroke="none"/>
+ <g transform="translate(240 70) skewY(-21)" stroke="#79eac7"><rect width="94" height="155" rx="8" fill="url(#glass)"/><rect id="plate" x="4" y="4" width="86" height="147" rx="5" fill="url(#lines)" stroke="none"/></g>
+ <g transform="translate(451 70) skewY(-21)" stroke="#c3c2cd"><rect width="94" height="155" rx="8" fill="#909bad3a"/><path d="M14 40l50-28m-50 60 68-41M10 111l72-44m-58 68 57-37" stroke="#ffffff60" stroke-width="15"/></g>
+ <g transform="translate(655 59) skewY(-21)" stroke="#70747d"><rect width="105" height="176" rx="8" fill="#292c32"/><rect x="10" y="11" width="85" height="154" rx="4" fill="#101319"/><rect x="14" y="15" width="77" height="146" fill="url(#mesh)"/></g>
+ <g stroke="#ffbd92" stroke-width="2" stroke-dasharray="6 9" class="rays"><path d="M87 94L280 118 490 118 694 62M87 94L280 144 490 144 694 176M87 94L280 91 490 91 694 126"/></g>
+ <path d="M778 127h36m-8-8 8 8-8 8" stroke="#999"/>
+ <image id="optical" href="fotos/filtro13_polH_pos3.webp" x="828" y="80" width="106" height="90"/>
+ <g text-anchor="middle" fill="#eaeaf0" stroke="none" font-size="19"><text x="86" y="264">LED</text><text x="284" y="264">Lámina</text><text x="498" y="264">Filtro 13</text><text x="704" y="264">GC2145</text><text x="879" y="264">Patrón</text></g>
+</svg>
+<figcaption id="gcaption"></figcaption></figure>
+<div class="steps">
+<article><small>01 / ELECTRÓNICA</small><h3>Armá la línea de luces</h3><p>Conectá los LED 1 a 8 a los pines D2 a D9 del Arduino UNO. Usá una resistencia de 220 Ω por LED y un retorno común a GND. Los cinco primeros son rojos y los otros tres, amarillos.</p><a href="/plano.png" target="_blank" rel="noopener">Ver diagrama de conexión ↗</a></article>
+<article><small>02 / ÓPTICA</small><h3>Fijá el sensor y la lámina</h3><p>Usá una ESP32-CAM con GC2145 sin lente frente a la fila. Cubrí los ocho LED con una sola lámina polarizadora. Marcá los ejes H y V a 90°. Poné el filtro numerado delante del sensor y bloqueá la luz ambiente. Registrá la distancia y el orden de tus filtros.</p></article>
+<article><small>03 / CONEXIÓN</small><h3>Prepará las dos placas</h3><p>El kit incluye OchoLEDs para el UNO y DiffuserUSB para la cámara, con las opciones de compilación. Si ya tienen esos programas, cerrá el monitor serie y elegí «Conectar equipo» en Chrome o Edge de escritorio. Cada USB se autoriza por separado.</p><a href="/montaje.zip" download>Descargar código, plano y resultados ↓</a></article>
+<article><small>04 / CAPTURA</small><h3>Una referencia y ocho fotos</h3><p>Seleccioná Bayer 25 ms, ganancia 85, 1600 × 1200. Con los LED apagados sacá el fondo. Después activá un LED por vez, del 1 al 8, y guardá cada foto. Mantené el montaje quieto hasta que termine la descarga. El control marca saturación si más del 1 % de los píxeles alcanza 250 sobre 255.</p></article>
+<article><small>05 / PARES</small><h3>Girá solo la lámina</h3><p>En los filtros impares hacé H y después V. En los pares, V y después H. Así podés pasar al siguiente filtro sin volver a girar la lámina. Repetí la referencia en cada orientación. Los 13 filtros dieron 208 fotos y 26 fondos.</p><button data-view="captura">Volver al panel →</button></article>
+<article><small>06 / PREDICCIÓN</small><h3>Evaluá una posición nueva</h3><p>Para comparar una foto, elegí el filtro que usaste y pulsá «Predecir». Para el ensayo completo reunimos 13 fotos del mismo LED y orientación. TabPFN recibe la proporción, el brillo y las coordenadas medias de los píxeles que superan 40 umbrales. Cada prueba deja afuera un LED entero.</p><button data-view="predecir">Ver la evaluación →</button></article>
+</div>
+<div class="caja compare"><div class="fila"><h2>El mismo LED, dos orientaciones</h2><span class="tag">F13 · LED 3</span></div><div class="two"><figure><img loading="lazy" src="fotos/filtro13_polH_pos3.webp"><figcaption>Horizontal · brillo medio 79,12</figcaption></figure><figure><img loading="lazy" src="fotos/filtro13_polV_pos3.webp"><figcaption>Vertical · brillo medio 91,68</figcaption></figure></div></div>
